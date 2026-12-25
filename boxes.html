@@ -72,7 +72,7 @@ header h1{font-size:clamp(27px,3.9vw,60px);font-weight:900;flex:1}
 #miniT span{display:block;font-weight:400;font-size:16px}
 #codeF{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;font-size:20px}
 #codeF label{flex:1 0 100%}
-#codeF input{width:260px;height:72px;border:0;border-radius:36px;padding:0 28px;font-size:26px;font-weight:600;color:var(--ink);background:#fff}
+#codeF input{width:260px;text-align:center;letter-spacing:.12em;height:72px;border:0;border-radius:36px;padding:0 28px;font-size:26px;font-weight:600;color:var(--ink);background:#fff}
 #codeF button{height:72px;padding:0 36px;border-radius:36px;background:var(--lime);color:var(--ink);font-size:23px;font-weight:600}
 #allDone p{margin:0;font-size:19px}#bAdd{min-height:48px;text-decoration:underline;font-size:18px}
 #allDone{text-align:center;display:grid;gap:24px;justify-items:center}
@@ -200,7 +200,7 @@ const put=(id,f)=>new Promise(r=>{files.set(id,f);if(!db)return r(false);try{con
 const drop=id=>{files.delete(id);try{db?.transaction('f','readwrite').objectStore('f').delete(id)}catch{}};
 const loadAll=()=>new Promise(r=>{if(!db)return r();try{const q=db.transaction('f').objectStore('f').openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return r();files.set(c.key,c.value);c.continue()};q.onerror=()=>r()}catch{r()}});
 
-/* songs/*.bin are encrypted. The teacher's link or code opens them once, then the browser keeps them. */
+/* songs/*.dat are encrypted. The teacher's code opens them once, then the browser keeps them. */
 const has=id=>files.has(id), CODE='muzbox-code';
 const clean=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
 const getCode=()=>{try{return localStorage.getItem(CODE)||''}catch{return''}}, setCode=c=>{try{c?localStorage.setItem(CODE,c):localStorage.removeItem(CODE)}catch{}};
@@ -213,7 +213,7 @@ async function unlock(c){
     const te=new TextEncoder(),raw=await crypto.subtle.importKey('raw',te.encode(c),'PBKDF2',false,['deriveKey']);
     const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:te.encode('dj-pult-muzbox-2027'),iterations:600000},raw,{name:'AES-GCM',length:256},false,['decrypt']);
     await Promise.all(todo.map(async s=>{
-      let b;for(let i=0;i<3&&!b;i++)try{const q=await fetch('songs/'+s.id+'.bin');if(!q.ok)throw 0;b=await q.arrayBuffer()}catch{await new Promise(y=>setTimeout(y,900))}
+      let b;for(let i=0;i<3&&!b;i++)try{const q=await fetch('songs/'+s.id+'.dat');if(!q.ok)throw 0;b=await q.arrayBuffer()}catch{await new Promise(y=>setTimeout(y,900))}
       if(!b){off=true;return}
       try{const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12));await put(s.id,new Blob([d],{type:'audio/mpeg'}));n++;step()}catch{bad=true}
     }));
@@ -265,7 +265,7 @@ function wall(err=''){
   S.used=S.used.filter(i=>S.order.includes(i));save();
   const left=S.order.length-S.used.length;
   $('left').textContent=S.order.length?left+' қорап қалды':'';
-  if(!left){$('wall').innerHTML=`<div id="allDone"><h2 style="font-size:clamp(28px,4vw,60px)">${S.order.length?'Барлық қорап ашылды':'Әндерді ашыңыз'}</h2>${S.order.length?'<button id="bMore" style="background:var(--lime);color:var(--ink);height:76px;padding:0 40px;border-radius:38px;font-size:23px;font-weight:600">Қайта бастау</button>':`<form id="codeF"><label for="codeI">Кодты енгізіңіз</label><input id="codeI" autocomplete="off" autocapitalize="none" spellcheck="false"><button>Ашу</button></form><p role="alert">${esc(err)}</p><button id="bAdd">Өз MP3 файлдарымды қосу</button>`}</div>`;if($('bMore'))$('bMore').onclick=reset;if($('bAdd')){$('bAdd').onclick=()=>$('files').click();$('codeF').onsubmit=e=>{e.preventDefault();const c=clean($('codeI').value);if(c)unlock(c)}}return}
+  if(!left){$('wall').innerHTML=`<div id="allDone"><h2 style="font-size:clamp(28px,4vw,60px)">${S.order.length?'Барлық қорап ашылды':'Әндерді ашыңыз'}</h2>${S.order.length?'<button id="bMore" style="background:var(--lime);color:var(--ink);height:76px;padding:0 40px;border-radius:38px;font-size:23px;font-weight:600">Қайта бастау</button>':`<form id="codeF"><label for="codeI">Кодты енгізіңіз</label><input id="codeI" inputmode="numeric" maxlength="12" autocomplete="off"><button>Ашу</button></form><p role="alert">${esc(err)}</p><button id="bAdd">Өз MP3 файлдарымды қосу</button>`}</div>`;if($('bMore'))$('bMore').onclick=reset;if($('bAdd')){$('bAdd').onclick=()=>$('files').click();$('codeF').onsubmit=e=>{e.preventDefault();const c=clean($('codeI').value);if(c)unlock(c)}}return}
   $('wall').innerHTML='<div class="grid">'+S.order.map((id,k)=>{const s=S.songs.find(s=>s.id===id),u=S.used.includes(id),i=k%12;
     return `<button class="box ${u?'used':''}" data-k="${k}" aria-label="${k+1}-қорап${u?', ашылған: '+esc(s.t):''}">${small(WRAP[i],i,k+1)}${u?`<b>${esc(s.t)}</b>`:''}</button>`}).join('')+'</div>';
   fit();
@@ -391,7 +391,7 @@ addEventListener('beforeunload',e=>{if(cur&&!cur.paused)e.preventDefault()});
 if(location.protocol==='https:')navigator.serviceWorker?.register('sw.js').catch(()=>{});
 
 paintPlay();garland();
-openDB().then(async d=>{db=d;await loadAll();const lk=clean(location.hash);if(lk){setCode(lk);history.replaceState(null,'',location.pathname)}const c=getCode();if(c&&missing().length)unlock(c);else wall();requestAnimationFrame(loop);document.fonts?.ready.then(fit)});
+openDB().then(async d=>{db=d;await loadAll();const c=getCode();if(c&&missing().length)unlock(c);else wall();requestAnimationFrame(loop);document.fonts?.ready.then(fit)});
 }
 </script>
 </body>

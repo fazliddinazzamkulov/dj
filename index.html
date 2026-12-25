@@ -54,9 +54,6 @@ a:focus-visible{outline:6px solid #fff;outline-offset:-14px}
     <p>Ученик выбирает коробку, внутри песня-сюрприз</p>
   </a>
 </main>
-<script>
-/* The code in the teacher's link opens the songs in the boxes; it is remembered and taken out of the address. */
-try{const c=location.hash.toLowerCase().replace(/[^a-z0-9]/g,'');if(c){localStorage.setItem('muzbox-code',c);history.replaceState(null,'',location.pathname)}}catch{}
-if(location.protocol=='https:')navigator.serviceWorker?.register('sw.js').catch(()=>{})</script>
+<script>if(location.protocol=='https:')navigator.serviceWorker?.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
