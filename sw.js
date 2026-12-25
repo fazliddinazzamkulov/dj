@@ -1,6 +1,8 @@
 // Свежая версия из сети, а без интернета - сохранённая копия.
 const C = 'dj-pult';
-const FILES = ['./', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
+const FILES = ['./', 'pult.html', 'boxes.html', 'fonts/fonts.css',
+  ...['montserrat', 'onest'].flatMap(f => ['cyrillic-ext', 'cyrillic', 'latin'].map(s => `fonts/${f}-${s}.woff2`)),
+  'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {

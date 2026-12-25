@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Музыкалық қораптар</title>
+<meta name="theme-color" content="#0b4f3c">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light;--wall:#0b4f3c;--deep:#07382b;--red:#e8392e;--lime:#c8f050;--pink:#ffb0ce;--sun:#ffc531;--ink:#07301f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--wall);color:#fff;font:17px/1.5 Onest,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none}
+h1,h2,.num{font-family:Montserrat,Onest,system-ui,sans-serif;line-height:1.08;margin:0}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+svg{display:block}
+.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.i.f{fill:currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="p0" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M22 8v28M10 15l24 14M34 15L10 29" stroke="#ff7d6e" stroke-width="4" stroke-linecap="round"/></pattern>
+<pattern id="p1" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 8l11 20H9z" fill="#0b4f3c"/></pattern>
+<pattern id="p2" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 7h28" stroke="#a4d12a" stroke-width="10"/></pattern>
+<pattern id="p3" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM35 25l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#c9b8ff"/></pattern>
+<pattern id="p4" width="36" height="26" patternUnits="userSpaceOnUse"><path d="M-2 20L9 7l9 13L27 7l11 13" fill="none" stroke="#f08a00" stroke-width="5"/></pattern>
+<pattern id="p5" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 0h20v20H0zM20 20h20v20H20z" fill="#a9dcfa"/></pattern>
+<pattern id="p6" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="10" cy="12" r="4" fill="#fff"/><circle cx="34" cy="8" r="2.5" fill="#fff"/><circle cx="24" cy="28" r="5" fill="#fff"/><circle cx="42" cy="36" r="3.5" fill="#fff"/><circle cx="8" cy="40" r="3" fill="#fff"/></pattern>
+<pattern id="p7" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="6" fill="#fff"/><circle cx="26" cy="26" r="6" fill="#fff"/></pattern>
+<pattern id="p8" width="36" height="48" patternUnits="userSpaceOnUse"><path d="M18 6l12 18-12 18L6 24z" fill="none" stroke="#ffc531" stroke-width="4"/></pattern>
+<pattern id="p9" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 8h32" stroke="#e8392e" stroke-width="13"/></pattern>
+<pattern id="p10" width="44" height="22" patternUnits="userSpaceOnUse"><path d="M0 22a22 22 0 0 1 44 0M10 22a12 12 0 0 1 24 0" fill="none" stroke="#0f8f84" stroke-width="4"/></pattern>
+<pattern id="p11" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 9v22M9 20h22" stroke="#ffd9b8" stroke-width="7"/></pattern>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4.5"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></symbol>
+<symbol id="bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+</defs></svg>
+
+<style>
+#home{height:100%;display:flex;flex-direction:column}
+#garland{width:100%;height:58px;flex:none}
+#garland circle{transition:fill .15s}
+header{display:flex;align-items:center;gap:20px;padding:6px 32px 10px;flex:none}
+header h1{font-size:clamp(27px,3.9vw,60px);font-weight:900;flex:1}
+#left{font-size:clamp(15px,1.4vw,21px);font-weight:500;white-space:nowrap}
+.sq{width:54px;height:54px;border-radius:14px;background:var(--deep);display:grid;place-items:center;flex:none}
+#wall{flex:1;min-height:0;padding:4px 32px 20px;display:grid;place-content:center;overflow-y:auto}
+#wall .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:0 var(--g,20px);width:var(--w)}
+.box{width:var(--s);height:calc(var(--s)*1.05);position:relative;transition:transform .15s}
+.box svg{width:100%;height:100%;overflow:visible}
+.box:active{transform:scale(.94)}
+.box .lid{transition:transform .2s}
+@media(hover:hover){.box:hover .lid{transform:translateY(-8px) rotate(-3deg);transform-origin:20px 90px}}
+.box.used .shut{opacity:.32}
+.box.used .n,.box.used .lid{display:none}
+.box b{position:absolute;inset:auto 0 12%;font:600 clamp(13px,calc(var(--s)*.095),20px)/1.15 Onest,sans-serif;text-align:center;padding:0 12%;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#mini{flex:none;display:flex;align-items:center;gap:16px;background:var(--lime);color:var(--ink);padding:10px 32px}
+#mini button.r{width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+#miniT{flex:1;text-align:left;font-weight:600;font-size:20px;line-height:1.25;min-height:48px}
+#miniT span{display:block;font-weight:400;font-size:16px}
+#allDone{text-align:center;display:grid;gap:24px;justify-items:center}
+@media(max-width:700px){header{padding:4px 16px 8px;gap:10px;flex-wrap:wrap}header h1{flex:1 0 100%}#left{flex:1}#wall{padding:4px 16px 16px;place-content:start center}#mini{padding:8px 16px}.sq{width:46px;height:46px}}
+</style>
+<main id="home">
+  <svg id="garland" aria-hidden="true"></svg>
+  <header>
+    <h1>Қорапты таңда, биле!</h1>
+    <span id="left" aria-live="polite"></span>
+    <button class="sq" id="bFull" aria-label="Толық экран"><svg class="i"><use href="#full"/></svg></button>
+    <button class="sq" id="bSet" aria-label="Баптау"><svg class="i"><use href="#gear"/></svg></button>
+  </header>
+  <div id="wall"></div>
+  <div id="mini" hidden>
+    <button class="r" id="miniP" aria-label="Тоқтату немесе жалғастыру"></button>
+    <button id="miniT"></button>
+  </div>
+</main>
+
+<style>
+#stage{position:fixed;inset:0;z-index:5;background:var(--bg);color:var(--fg);clip-path:circle(0 at var(--x) var(--y));transition:clip-path .55s cubic-bezier(.6,0,.2,1);visibility:hidden}
+#stage.on{clip-path:circle(150vmax at var(--x) var(--y));visibility:visible}
+#stage.off{visibility:visible}
+#snow{position:absolute;inset:0;width:100%;height:100%}
+#in{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;gap:3vw;padding:3vh 5vw}
+#big{height:92vh;width:100%;overflow:visible}
+#big .lid,#big .bow{transform-box:view-box}
+#big .bow{transform-origin:200px 250px}
+#stage.wait #big{animation:shake .3s 3}
+@keyframes shake{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+#stage.open .bow{transform:scale(1.5,0);transition:transform .22s}
+#stage.open .lid{transform:translate(-194px,66px) rotate(-78deg);transition:transform .6s cubic-bezier(.3,-.5,.5,1) .16s}
+#big .lid{transform-origin:200px 280px}
+#txt{opacity:0;transform:translateY(20px)}
+#stage.open #txt{opacity:1;transform:none;transition:opacity .35s .45s,transform .35s .45s}
+#sT{font-size:var(--fs,96px);font-weight:900;overflow-wrap:break-word;hyphens:auto}
+#sA{font-size:clamp(20px,2.6vw,42px);font-weight:500;line-height:1.2;margin:.7em 0 1.2em}
+#bar{height:44px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+#bar i{display:block;height:12px;width:100%;border-radius:6px;background:color-mix(in srgb,var(--fg) 24%,transparent);overflow:hidden}
+#bar i::before{content:"";display:block;height:100%;width:var(--p,0%);background:var(--fg)}
+#ctl{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+#ctl button{height:76px;border-radius:38px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:23px;font-weight:600;background:var(--fg);color:var(--bg)}
+#ctl .c{width:76px}
+#ctl .c .i{width:34px;height:34px}
+#bNext{padding:0 38px}
+#ctl #bAgain{background:none;color:var(--fg);box-shadow:inset 0 0 0 4px var(--fg)}
+@media(max-aspect-ratio:1/1){#in{grid-template-columns:minmax(0,1fr);grid-template-rows:46% auto;align-items:start;padding:3vh 6vw;gap:2vh}#big{height:100%}#ctl button{height:62px;font-size:19px}#ctl .c{width:62px}#bNext{padding:0 26px}}
+</style>
+<section id="stage" aria-label="Ашылған қорап" inert>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div id="in">
+    <svg id="big" viewBox="0 0 400 520" preserveAspectRatio="xMaxYMid" aria-hidden="true"></svg>
+    <div id="txt">
+      <h2 id="sT" aria-live="polite"></h2>
+      <p id="sA"></p>
+      <div id="bar" aria-hidden="true"><i></i></div>
+      <div id="ctl">
+        <button class="c" id="bPlay" aria-label="Тоқтату немесе жалғастыру"></button>
+        <button class="c" id="bAgain" aria-label="Басынан ойнату"><svg class="i"><use href="#again"/></svg></button>
+        <button id="bNext">Келесі қорап</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#set{border:0;padding:0;width:min(980px,96vw);height:min(860px,94vh);max-width:none;max-height:none;border-radius:20px;background:#fff;color:var(--ink);user-select:text}
+#set::backdrop{background:rgb(7 48 31/.7)}
+#set .w{height:100%;display:flex;flex-direction:column}
+#set .top{display:flex;align-items:center;padding:20px 28px 0}
+#set h2{font-size:28px;font-weight:700;flex:1}
+#set .top button,.row button.d{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;flex:none}
+#set p{margin:8px 28px 16px;max-width:66ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;padding:0 28px 16px;border-bottom:2px solid var(--ink)}
+.acts label,.acts button,.acts a{color:inherit;text-decoration:none;min-height:50px;padding:0 22px;border-radius:25px;font-weight:600;display:inline-flex;align-items:center;cursor:pointer;box-shadow:inset 0 0 0 2px var(--ink)}
+.acts label{background:var(--lime);box-shadow:none;position:relative}
+#set input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+label:focus-within{outline:4px solid var(--red);outline-offset:2px}
+#set :focus-visible{outline-color:var(--red)}
+#list{flex:1;overflow-y:auto;padding:0 28px 20px}
+.row{display:grid;grid-template-columns:1.2fr 1fr 128px 48px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #cddbd4}
+.row input[type=text]{width:100%;height:46px;border:0;border-radius:8px;background:#eef4f0;padding:0 12px;font-size:17px}
+.row label{height:46px;border-radius:23px;display:grid;place-items:center;font-weight:600;cursor:pointer;box-shadow:inset 0 0 0 2px var(--ink);position:relative}
+.row label.ok{background:var(--wall);color:#fff;box-shadow:none}
+#msg{margin:0!important;padding:12px 28px;background:var(--sun);max-width:none!important;display:flex;gap:16px;align-items:center}
+#msg button{font-weight:600;text-decoration:underline;min-height:44px}
+@media(max-width:700px){.row{grid-template-columns:1fr 1fr}.row button.d{justify-self:end}#set .top,.acts,#list{padding-inline:16px}#set p{margin-inline:16px}}
+</style>
+<dialog id="set" aria-labelledby="setH"><div class="w">
+  <div class="top"><h2 id="setH">Баптау</h2><button id="bClose" aria-label="Жабу"><svg class="i"><use href="#x"/></svg></button></div>
+  <p>MP3 файлдарды бір рет қосыңыз: олар осы браузерде сақталады. Экранға ең көбі 12 қорап шығады.</p>
+  <div class="acts">
+    <label>MP3 қосу<input type="file" id="files" accept="audio/*,.mp3" multiple></label>
+    <button id="bMix">Қораптарды араластыру</button>
+    <button id="bReset">Қайта бастау</button>
+    <a href="./">Мәзірге оралу</a>
+  </div>
+  <p id="msg" role="status" hidden></p>
+  <div id="list"></div>
+</div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const icon=(n,f)=>`<svg class="i ${f?'f':''}"><use href="#${n}"/></svg>`;
+
+/* Songs: id, title, artist */
+const MAX=12,START=[['peshta','Peshta','Xamdam Sobirov'],['chupa','Chupa Chupsim','Xamdam Sobirov'],['anor','Anor','Mirjalol Nematov'],['yurakda','Yurakda sevgi','Mirjalol Nematov, Dilnoz'],['mast','Mast ayladi',"Ulug'bek Yulchiyev"],['gulder','Қанша гүлдер','Adilet Zhaugashar, Alisher Bayniyazov']];
+/* Wrapping: paper, ribbon, number colour, stage background, stage text */
+const WRAP=[['#e8392e','#ffc531','#ffc531','#07301f'],['#ffffff','#e8392e','#e8392e','#ffffff'],['#c8f050','#e8392e','#ffb0ce','#07301f'],['#6b4bd8','#ffb0ce','#c8f050','#07301f'],['#ffc531','#ffffff','#c8f050','#07301f'],['#5db8f0','#ffc531','#1d2a6b','#ffffff'],['#1d2a6b','#c8f050','#5db8f0','#07301f'],['#ffb0ce','#1d2a6b','#ffffff','#07301f'],['#8f1d3f','#ffb0ce','#ff7a2f','#07301f'],['#ffffff','#2ec4b6','#2ec4b6','#07301f'],['#2ec4b6','#e8392e','#ffc531','#07301f'],['#ff7a2f','#ffffff','#5db8f0','#07301f']];
+const BULB=['#e8392e','#ffc531','#ffb0ce','#c8f050','#ffffff'];
+
+/* ---------- storage ---------- */
+let S;
+try{S=JSON.parse(localStorage.getItem('muzbox'))}catch{}
+const fresh=()=>({v:3,songs:START.map(s=>({id:s[0],t:s[1],a:s[2]})),order:[],used:[]});
+if(S?.v!==3||!S.songs)S=fresh();
+const save=()=>{try{localStorage.setItem('muzbox',JSON.stringify(S))}catch{}};
+const files=new Map();
+let db=null;
+const openDB=()=>new Promise(r=>{try{const q=indexedDB.open('muzbox',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}});
+const put=(id,f)=>new Promise(r=>{files.set(id,f);if(!db)return r(false);try{const t=db.transaction('f','readwrite');t.objectStore('f').put(f,id);t.oncomplete=()=>r(true);t.onerror=t.onabort=()=>r(false)}catch{r(false)}});
+const drop=id=>{files.delete(id);try{db?.transaction('f','readwrite').objectStore('f').delete(id)}catch{}};
+const loadAll=()=>new Promise(r=>{if(!db)return r();try{const q=db.transaction('f').objectStore('f').openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return r();files.set(c.key,c.value);c.continue()};q.onerror=()=>r()}catch{r()}});
+
+/* The songs themselves are not in this repository: the teacher adds MP3 files once, the browser keeps them. */
+const has=id=>files.has(id);
+
+/* ---------- player: two decks for a smooth change ---------- */
+let ctx=null,an=null,data=null,cur=null,now=null;
+const decks=[new Audio(),new Audio()];
+decks.forEach(a=>{a.onended=()=>{if(a===cur)ended()};a.onplay=a.onpause=()=>{if(a===cur)paintPlay()};a.onerror=()=>{if(a===cur&&a.getAttribute('src'))fail()}});
+function audioOn(){
+  if(!ctx){try{ctx=new(window.AudioContext||webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.72;data=new Uint8Array(an.frequencyBinCount);an.connect(ctx.destination);decks.forEach(a=>{a.g=ctx.createGain();ctx.createMediaElementSource(a).connect(a.g).connect(an)})}catch{ctx=an=null}}
+  ctx?.resume();
+}
+const gain=(a,v,s)=>{if(a.g){const t=ctx.currentTime;a.g.gain.cancelScheduledValues(t);a.g.gain.setValueAtTime(a.g.gain.value,t);a.g.gain.linearRampToValueAtTime(v,t+s)}else a.volume=v};
+function fadeOut(s=.8){const a=cur;if(!a)return;gain(a,0,s);clearTimeout(a.k);a.k=setTimeout(()=>a.pause(),s*1000)}
+function start(song){
+  fadeOut(.5);
+  const a=decks.find(d=>d!==cur),f=files.get(song.id);
+  clearTimeout(a.k);a.pause();
+  if(a.u)URL.revokeObjectURL(a.u);a.u=f?URL.createObjectURL(f):null;
+  cur=a;now=song;a.src=a.u||'';a.currentTime=0;gain(a,1,.05);
+  a.play().catch(()=>paintPlay());
+}
+function toggle(){if(!cur)return;audioOn();if(cur.paused){clearTimeout(cur.k);gain(cur,1,.05);cur.play().catch(()=>{})}else cur.pause()}
+function fail(){$('sA').textContent='Бұл файл ашылмады. Баптаудан басқа MP3 таңдаңыз.'}
+function ended(){paintPlay();if(stageOn){clearTimeout(closeT);closeT=setTimeout(close,1500)}else{now=null;mini()}}
+function paintPlay(){const p=cur&&!cur.paused,h=p?icon('pause'):icon('play',1);$('bPlay').innerHTML=h;$('miniP').innerHTML=h}
+
+/* ---------- drawing ---------- */
+const bow=(c,x,y,k,i)=>{const X=n=>x+n*k,Y=n=>y+n*k,side=m=>i%3===1?`M${x} ${y}L${X(-62*m)} ${Y(-56)}Q${X(-82*m)} ${Y(-26)} ${X(-70*m)} ${y}Z`:`M${x} ${y}C${X(-26*m)} ${Y(-62)} ${X(-78*m)} ${Y(-54)} ${X(-66*m)} ${Y(-18)}C${X(-60*m)} ${y} ${X(-24*m)} ${y} ${x} ${y}Z`;
+  const loops=i%3===2?[-68,-24,24,68].map(a=>`<ellipse cx="${x}" cy="${Y(-36)}" rx="${14*k}" ry="${34*k}" transform="rotate(${a} ${x} ${Y(-6)})"/>`).join(''):`<path d="${side(1)}${side(-1)}"/>`;
+  return `<g class="bow" fill="${c}">${loops}<rect x="${X(-13)}" y="${Y(-22)}" width="${26*k}" height="${24*k}" rx="${7*k}"/></g>`};
+const small=(w,i,n)=>`<svg viewBox="0 0 200 210" aria-hidden="true"><g class="shut"><path d="M22 92h156v104H22z" fill="${w[0]}"/><path d="M22 92h156v104H22z" fill="url(#p${i})"/><path d="M87 92h26v104H87z" fill="${w[1]}"/><g class="lid"><rect x="12" y="62" width="176" height="36" fill="${w[0]}"/><path d="M12 92h176v6H12z" fill="#07301f" opacity=".18"/><path d="M87 62h26v36H87z" fill="${w[1]}"/>${bow(w[1],100,63,.9,i)}</g></g><g class="n"><circle cx="100" cy="146" r="37" fill="#07301f"/><text x="100" y="147" fill="#fff" text-anchor="middle" dominant-baseline="central" class="num" font-size="${n>99?30:42}" font-weight="900">${n}</text></g></svg>`;
+const BARS=9;
+const large=(w,i,n)=>`<g id="bars">${Array.from({length:BARS},(_,k)=>`<rect x="${74+k*29}" y="300" width="20" height="200" fill="${['#e8392e','#ffffff','#0b4f3c','#ffb0ce','#ffc531','#c8f050'].filter(c=>c!==w[2])[k%5]}"/>`).join('')}</g><path d="M62 300h276v204H62z" fill="${w[0]}"/><path d="M62 300h276v204H62z" fill="url(#p${i})"/><path d="M178 300h44v204h-44z" fill="${w[1]}"/><path d="M62 300h276v10H62z" fill="#07301f" opacity=".25"/><circle cx="200" cy="404" r="58" fill="#07301f"/><text x="200" y="406" fill="#fff" text-anchor="middle" dominant-baseline="central" class="num" font-size="66" font-weight="900">${n}</text><g class="lid"><rect x="46" y="250" width="308" height="60" fill="${w[0]}"/><path d="M46 300h308v10H46z" fill="#07301f" opacity=".18"/><path d="M178 250h44v60h-44z" fill="${w[1]}"/>${bow(w[1],200,252,1.6,i)}</g>`;
+
+/* ---------- wall ---------- */
+const active=()=>{const ids=new Set(S.songs.filter(s=>has(s.id)).map(s=>s.id));return ids};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function wall(){
+  const ids=active();
+  S.order=S.order.filter(i=>ids.has(i));
+  S.order=S.order.slice(0,MAX);S.order.push(...shuffle([...ids].filter(i=>!S.order.includes(i))).slice(0,MAX-S.order.length));
+  S.used=S.used.filter(i=>S.order.includes(i));save();
+  const left=S.order.length-S.used.length;
+  $('left').textContent=S.order.length?left+' қорап қалды':'';
+  if(!left){$('wall').innerHTML=`<div id="allDone"><h2 style="font-size:clamp(28px,4vw,60px)">${S.order.length?'Барлық қорап ашылды':'Әндерді қосыңыз'}</h2>${S.order.length?'<button id="bMore" style="background:var(--lime);color:var(--ink);height:76px;padding:0 40px;border-radius:38px;font-size:23px;font-weight:600">Қайта бастау</button>':'<p style="margin:0;font-size:20px;max-width:30em">MP3 файлдарды бір рет таңдаңыз. Олар осы браузерде сақталады.</p><button id="bAdd" style="background:var(--lime);color:var(--ink);height:76px;padding:0 40px;border-radius:38px;font-size:23px;font-weight:600">MP3 қосу</button>'}</div>`;if($('bMore'))$('bMore').onclick=reset;if($('bAdd'))$('bAdd').onclick=()=>$('files').click();return}
+  $('wall').innerHTML='<div class="grid">'+S.order.map((id,k)=>{const s=S.songs.find(s=>s.id===id),u=S.used.includes(id),i=k%12;
+    return `<button class="box ${u?'used':''}" data-k="${k}" aria-label="${k+1}-қорап${u?', ашылған: '+esc(s.t):''}">${small(WRAP[i],i,k+1)}${u?`<b>${esc(s.t)}</b>`:''}</button>`}).join('')+'</div>';
+  fit();
+}
+function fit(){
+  const w=$('wall'),n=w.querySelectorAll('.box').length;garland();if(!n)return;
+  const c=getComputedStyle(w),W=w.clientWidth-parseFloat(c.paddingLeft)*2,H=w.clientHeight-24;
+  let best=[0,1];for(let k=1;k<=n;k++){const r=Math.ceil(n/k),s=Math.min((W-(k-1)*20)/k,H/r/1.05);if(s>best[0])best=[s,k]}
+  if(best[0]<96){const k=Math.max(3,Math.floor((W+12)/130));best=[(W-(k-1)*12)/k,k]}
+  const s=Math.floor(Math.min(best[0],380)),g=best[0]<130?12:20;
+  w.style.setProperty('--s',s+'px');w.style.setProperty('--g',g+'px');w.style.setProperty('--w',best[1]*s+(best[1]-1)*g+1+'px');
+}
+const DARK={'#e8392e':'#7d2a20','#ffc531':'#80701f','#ffb0ce':'#7d7468','#c8f050':'#5f8a3a','#ffffff':'#7a9a8f'};
+let bulbs=[];
+function garland(){
+  const W=innerWidth,n=Math.max(3,Math.round(W/230)),d=W/n;let p='M0 6',b='';
+  for(let i=0;i<n;i++){p+=`Q${(i+.5)*d} 58 ${(i+1)*d} 6`;for(let j=0;j<4;j++){const t=(j+.5)/4,x=(i+t)*d,y=6+104*t*(1-t),c=(i*4+j)%5;b+=`<path d="M${x-5} ${y-2}h10v9h-10z" fill="#07301f"/><circle cx="${x}" cy="${y+15}" r="9.5" data-c="${BULB[c]}" fill="${BULB[c]}"/>`}}
+  $('garland').innerHTML=`<path d="${p}" fill="none" stroke="#07301f" stroke-width="4"/>`+b;bulbs=[...$('garland').querySelectorAll('circle')];
+}
+let phase=0;
+const blink=()=>{phase++;bulbs.forEach((b,i)=>b.setAttribute('fill',(i+phase)%2?b.dataset.c:DARK[b.dataset.c]))};
+let lastBlink=0;
+function mini(){const s=now;$('mini').hidden=!s;if(s)$('miniT').innerHTML=esc(s.t)+`<span>${esc(s.a)}</span>`;fit()}
+
+/* ---------- stage ---------- */
+let stageOn=false,closeT=0,openT=[],lastK=0;
+function dress(k,s){const i=k%12,w=WRAP[i],st=$('stage').style;st.setProperty('--bg',w[2]);st.setProperty('--fg',w[3]);
+  $('big').innerHTML=large(w,i,k+1);$('sT').textContent=s.t;$('sA').textContent=s.a;
+  const L=Math.max(...s.t.split(/\s+/).map(x=>x.length),s.t.length/3),wide=innerWidth>innerHeight,tw=innerWidth*(wide?.46:.86);
+  st.setProperty('--fs',Math.max(26,Math.min(innerHeight*(wide?.17:.08),tw/(L*.72)))+'px');
+  confetti=[]}
+function openBox(k,el){
+  if(stageOn)return;audioOn();stageOn=true;lastK=k;const s=S.songs.find(s=>s.id===S.order[k]),r=el.getBoundingClientRect(),g=$('stage');
+  if(!S.used.includes(s.id)){S.used.push(s.id);save()}
+  dress(k,s);g.style.setProperty('--x',r.left+r.width/2+'px');g.style.setProperty('--y',r.top+r.height/2+'px');
+  g.className='';g.offsetWidth;g.className='on wait';g.inert=false;$('home').inert=true;paintPlay();
+  fadeOut(1.1);
+  openT=[setTimeout(()=>{g.className='on open';start(s);burst();$('bNext').focus({preventScroll:true})},calm?50:1350)];
+}
+function reopen(){if(!now)return;const k=S.order.indexOf(now.id);if(k<0)return;stageOn=true;dress(k,now);const g=$('stage');g.style.setProperty('--x','50%');g.style.setProperty('--y','100%');g.offsetWidth;g.className='on open';g.inert=false;$('home').inert=true;paintPlay()}
+function close(){
+  if(!stageOn)return;openT.forEach(clearTimeout);clearTimeout(closeT);
+  const g=$('stage'),live=cur&&!cur.ended&&!cur.paused&&g.classList.contains('open');
+  stageOn=false;if(!live)now=null;
+  g.classList.remove('on');g.classList.add('off');setTimeout(()=>{if(!stageOn)g.className=''},560);
+  g.inert=true;$('home').inert=false;wall();mini();
+}
+
+/* ---------- geometric confetti ---------- */
+let confetti=[];
+const cv=$('snow'),cx=cv.getContext('2d');
+function burst(){if(calm)return;const b=$('big').getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height*.55,k=innerHeight/900,bg=$('stage').style.getPropertyValue('--bg').trim(),c=['#e8392e','#ffffff','#0b4f3c','#ffb0ce','#ffc531','#c8f050'].filter(c=>c!==bg);
+  for(let i=0;i<70;i++){const a=-Math.PI/2+(Math.random()-.5)*1.7,v=(9+Math.random()*17)*k;confetti.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6,w:(Math.random()-.5)*.2,s:(9+Math.random()*13)*k,c:c[i%c.length],t:i%3,g:.3*k})}}
+function drawConfetti(dt){
+  const d=Math.min(devicePixelRatio,1.5),W=innerWidth,H=innerHeight;if(cv.width!==(W*d|0)||cv.height!==(H*d|0)){cv.width=W*d;cv.height=H*d}
+  cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,W,H);
+  confetti=confetti.filter(p=>p.y<H+40);
+  for(const p of confetti){p.vy=Math.min(p.vy+p.g*dt,3.2*p.g/.3);p.vx*=1-.02*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.w*dt;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=cx.strokeStyle=p.c;cx.beginPath();
+    if(p.t===0){cx.arc(0,0,p.s*.5,0,7);cx.fill()}else if(p.t===1){cx.moveTo(0,-p.s*.7);cx.lineTo(p.s*.6,p.s*.5);cx.lineTo(-p.s*.6,p.s*.5);cx.fill()}else{cx.lineWidth=p.s*.22;cx.lineCap='round';for(let i=0;i<3;i++){const a=i*Math.PI/3;cx.moveTo(Math.cos(a)*p.s*.8,Math.sin(a)*p.s*.8);cx.lineTo(-Math.cos(a)*p.s*.8,-Math.sin(a)*p.s*.8)}cx.stroke()}
+    cx.restore()}
+}
+
+/* ---------- one loop: bars, lights, progress ---------- */
+const lv=new Array(BARS).fill(0);let avg=0,prev=0,hadConf=false;
+function loop(t){
+  const dt=Math.min((t-prev)/16.7,3)||1;prev=t;const playing=cur&&!cur.paused;let bass=0;
+  if(playing&&an){an.getByteFrequencyData(data);const hz=ctx.sampleRate/1024;for(let k=0;k<BARS;k++){const lo=45*2**(k*.8),hi=45*2**((k+1)*.8),a=Math.max(1,lo/hz|0),b=Math.max(a+1,hi/hz|0);let m=0;for(let i=a;i<b;i++)m=Math.max(m,data[i]);lv[k]=(m/255)**1.6}bass=lv[0]*.5+lv[1]*.5}
+  else for(let k=0;k<BARS;k++)lv[k]*=.9;
+  avg+=(bass-avg)*.05;const beat=playing&&bass>avg*1.12&&bass>.15&&t-lastBlink>260;
+  if(!stageOn&&!calm&&(beat||t-lastBlink>1100)){lastBlink=t;blink()}
+  if(stageOn){
+    const open=$('stage').classList.contains('open'),r=$('big').querySelectorAll('#bars rect');
+    r.forEach((e,k)=>{const h=open?(calm?80+k%3*40:18+lv[(k*4)%BARS]*250):0;e.setAttribute('y',300-h);e.setAttribute('height',h+100)});
+    if(cur?.duration&&open)$('bar').style.setProperty('--p',cur.currentTime/cur.duration*100+'%');
+  }
+  if(confetti.length||hadConf){hadConf=confetti.length>0;drawConfetti(dt)}
+  requestAnimationFrame(loop);
+}
+
+/* ---------- settings ---------- */
+const MAP={а:'a',ә:'a',б:'b',в:'v',г:'g',ғ:'g',д:'d',е:'e',ё:'e',ж:'j',з:'z',и:'i',й:'y',к:'k',қ:'q',л:'l',м:'m',н:'n',ң:'n',о:'o',ө:'o',ў:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ұ:'u',ү:'u',ф:'f',х:'x',ҳ:'x',һ:'x',ц:'s',ч:'ch',ш:'sh',щ:'sh',ы:'i',і:'i',э:'e',ю:'yu',я:'ya'};
+const norm=s=>[...String(s).toLowerCase().normalize('NFC')].map(c=>MAP[c]??c).join('').replace(/h/g,(m,i,a)=>/[sc]/.test(a[i-1]||'')?'h':'x').replace(/[^a-z0-9]/g,'');
+const words=s=>String(s).split(/[\s&,.]+/).map(norm).filter(w=>w.length>2);
+let undo=null,msgT;
+function say(t,u){undo=u||null;$('msg').innerHTML=esc(t)+(u?'<button id="bUndo">Қайтару</button>':'');$('msg').hidden=false;clearTimeout(msgT);msgT=setTimeout(()=>$('msg').hidden=true,9000);if(u)$('bUndo').onclick=()=>{undo?.();undo=null;$('msg').hidden=true}}
+function list(){$('list').innerHTML=S.songs.map(s=>`<div class="row" data-id="${s.id}"><input type="text" id="t-${s.id}" data-f="t" aria-label="Ән атауы" placeholder="Ән атауы" value="${esc(s.t)}"><input type="text" id="a-${s.id}" data-f="a" aria-label="Әнші" placeholder="Әнші" value="${esc(s.a)}"><label class="${has(s.id)?'ok':''}">${has(s.id)?'MP3 бар':'MP3 қосу'}<input type="file" id="f-${s.id}" accept="audio/*,.mp3" aria-label="${esc(s.t)} MP3"></label><button class="d" aria-label="${esc(s.t)} жою">${icon('bin')}</button></div>`).join('')}
+async function add(fs){
+  let kept=true,n=0;
+  for(const f of fs){
+    if(!/^audio\//.test(f.type)&&!/\.(mp3|wav|ogg|m4a|aac)$/i.test(f.name))continue;
+    const raw=f.name.replace(/\.[^.]+$/,'').replace(/_/g,' ').trim(),nf=norm(raw),dash=raw.split(/\s+[-–—]\s+/);
+    let s=S.songs.find(s=>!has(s.id)&&norm(s.t).length>3&&nf.includes(norm(s.t))&&(dash.length<2||!s.a||words(s.a).some(w=>nf.includes(w))));
+    if(!s){s={id:'u'+Date.now().toString(36)+n,t:dash.length>1?dash.slice(1).join(' - '):raw,a:dash.length>1?dash[0]:''};S.songs.unshift(s)}
+    kept=await put(s.id,f)&&kept;n++;
+  }
+  save();list();wall();
+  say(!n?'MP3 файл табылмады.':kept?n+' ән қосылды.':n+' ән қосылды. Бұл браузер файлды сақтамайды: бетті жаппаңыз.');
+  try{navigator.storage?.persist?.().catch(()=>{})}catch{}
+}
+function reset(){S.used=[];S.order=[];wall()}
+$('list').addEventListener('change',async e=>{const id=e.target.closest('.row')?.dataset.id,s=S.songs.find(s=>s.id===id);if(!s)return;
+  if(e.target.type==='file'){const f=e.target.files[0];if(f){const k=await put(id,f);list();wall();say(k?'MP3 қосылды.':'MP3 қосылды. Бұл браузер файлды сақтамайды: бетті жаппаңыз.')}}
+  else{s[e.target.dataset.f]=e.target.value.trim();save();wall()}});
+$('list').addEventListener('click',e=>{if(!e.target.closest('.d'))return;const id=e.target.closest('.row').dataset.id,i=S.songs.findIndex(s=>s.id===id),s=S.songs[i],f=files.get(id);
+  S.songs.splice(i,1);drop(id);list();wall();say(`«${s.t}» жойылды.`,()=>{S.songs.splice(i,0,s);if(f)put(id,f);save();list();wall()})});
+$('files').onchange=async e=>{const f=[...e.target.files];await add(f);e.target.value=''};
+$('bMix').onclick=()=>{shuffle(S.order);wall();say('Қораптар араласты.')};
+$('bReset').onclick=()=>{const u=S.used,o=S.order;reset();say('Барлық қорап қайта жабылды.',()=>{S.used=u;S.order=o;wall()})};
+$('bSet').onclick=()=>{list();$('set').showModal()};
+$('bClose').onclick=()=>$('set').close();
+$('set').addEventListener('close',()=>{$('msg').hidden=true;fit()});
+$('bFull').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch?.(()=>{})}catch{}};
+if(!document.fullscreenEnabled)$('bFull').hidden=true;
+
+$('wall').addEventListener('click',e=>{const b=e.target.closest('.box');if(b)openBox(+b.dataset.k,b)});
+$('bPlay').onclick=$('miniP').onclick=toggle;$('miniT').onclick=reopen;$('bNext').onclick=close;
+$('bAgain').onclick=()=>{if(cur){clearTimeout(closeT);audioOn();cur.currentTime=0;gain(cur,1,.05);cur.play().catch(()=>{})}};
+const seek=e=>{if(cur?.duration){const r=$('bar').getBoundingClientRect();cur.currentTime=Math.max(0,Math.min(.995,(e.clientX-r.left)/r.width))*cur.duration}};
+$('bar').onpointerdown=e=>{$('bar').setPointerCapture(e.pointerId);seek(e)};$('bar').onpointermove=e=>{if(e.buttons)seek(e)};
+addEventListener('keydown',e=>{if($('set').open||!stageOn)return;if(e.key==='Escape')close();if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
+addEventListener('resize',fit);
+addEventListener('beforeunload',e=>{if(cur&&!cur.paused)e.preventDefault()});
+if(location.protocol==='https:')navigator.serviceWorker?.register('sw.js').catch(()=>{});
+
+paintPlay();garland();
+openDB().then(async d=>{db=d;await loadAll();wall();requestAnimationFrame(loop);document.fonts?.ready.then(fit)});
+}
+</script>
+</body>
+</html>
