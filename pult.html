@@ -53,7 +53,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 #nav{flex:1;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px}
 #nav button{flex:none;height:46px;padding:0 18px;border-radius:23px;background:var(--deep);font-weight:600}#nav button:hover{background:var(--ink)}
 #nav button[aria-current=true]{background:#fff;color:var(--ink)}#nav small{font-size:15px;opacity:.75;margin-left:7px}
-#nav .new{width:46px;padding:0;display:grid;place-items:center}
+#nav .gt{background:var(--sun);color:var(--ink);display:flex;align-items:center;gap:8px}#nav .gt:hover{background:#ffd567}#nav .gt .i{width:20px;height:20px}#nav .new{width:46px;padding:0;display:grid;place-items:center}
 .find{position:relative;width:170px;flex:none}.find .i{position:absolute;left:13px;top:12px}.find input{width:100%;height:50px;border:0;border-radius:14px;background:var(--deep);padding:0 12px 0 48px}.find input::placeholder{color:#c4d6ce}
 </style>
 <div id="app">
@@ -91,6 +91,7 @@ main{overflow-y:auto;padding:0 12px 24px 28px;scrollbar-color:#3c7a67 transparen
 .tile .bar{position:absolute;left:14px;right:14px;bottom:5px;height:5px;border-radius:3px;transform-origin:left;transform:scaleX(0);background:currentColor}.tile.v .bar{color:#fff;bottom:9px}.tile.v .lv{bottom:13px}
 .tile.before{box-shadow:-6px 0 0 -1px var(--lime)}.tile.after{box-shadow:6px 0 0 -1px var(--lime)}.tile.drag{opacity:.35}
 .add{background:var(--deep);font-weight:600;font-size:18px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;line-height:1.200}.add .i{width:44px;height:44px;color:var(--lime);stroke-width:3}.add:hover{background:var(--ink)}
+.gset{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 16px}.gset .lv{background:var(--deep);border-radius:18px;padding:10px 18px;font-size:17px;font-weight:600;flex:1 1 300px;max-width:460px;white-space:nowrap;gap:14px}.gset .lv output{width:50px}
 .none{font-size:22px;padding:30px 0}
 </style>
 <main id="main"><div id="list"></div></main>
@@ -174,24 +175,23 @@ kbd{font:600 16px Onest,sans-serif;background:var(--ink);color:#fff;border-radiu
 <input type="file" id="pickImg" accept="image/*" hidden>
 
 <dialog id="dT"><form method="dialog"><h2>Трек</h2>
-  <label>Название<input type="text" id="eN" maxlength="80" required></label>
-  <div class="f2"><label>Раздел<select id="eS"></select></label><label>Громкость трека<input type="range" id="eV" min="0" max="100"></label></div>
-  <div class="f"><span id="eH">Вырезать часть</span><div id="edBox"><div id="edM"></div>
-    <div id="wv"><canvas></canvas><span id="wL">Рисую звук…</span><i id="wP"></i><button type="button" id="wA" role="slider" aria-label="Начало" title="Начало"></button><button type="button" id="wB" role="slider" aria-label="Конец" title="Конец"></button></div>
-    <div class="f3"><button type="button" class="pill" id="ePlay"></button><button type="button" class="pill" id="eTail">Проверить конец</button><span class="hint" id="eT"></span></div>
-    <div class="f2"><div class="f">Начало<div class="st"><button type="button" data-n="a-" aria-label="Начало раньше">−</button><input type="text" id="eA" inputmode="decimal" aria-label="Начало"><button type="button" data-n="a+" aria-label="Начало позже">+</button></div></div>
+  <div class="f2"><label>Название<input type="text" id="eN" maxlength="80" required></label><label>Раздел<select id="eS"></select></label></div>
+  <div class="f"><span id="eH">Обрезать по времени</span><div id="edBox"><div id="edM"></div>
+    <div class="f2"><div class="f"><span>Начало, мин:сек</span><div class="st"><button type="button" data-n="a-" aria-label="Начало раньше">−</button><input type="text" id="eA" inputmode="decimal" aria-label="Начало"><button type="button" data-n="a+" aria-label="Начало позже">+</button></div></div>
       <div class="f"><span id="eBl">Конец</span><div class="st"><button type="button" data-n="b-" aria-label="Конец раньше">−</button><input type="text" id="eB" inputmode="decimal" aria-label="Конец"><button type="button" data-n="b+" aria-label="Конец позже">+</button></div></div></div>
-    <div class="f3"><button type="button" class="pill" id="eAh">Начало здесь</button><button type="button" class="pill" id="eBh">Конец здесь</button><button type="button" class="pill" id="eHot">Найти яркий момент</button></div>
+    <div id="wv"><canvas></canvas><span id="wL">Рисую звук…</span><i id="wP"></i><button type="button" id="wA" role="slider" aria-label="Начало" title="Начало"></button><button type="button" id="wB" role="slider" aria-label="Конец" title="Конец"></button></div>
+    <div class="f3"><button type="button" class="pill" id="ePlay"></button><button type="button" class="pill" id="eAh">Начало здесь</button><button type="button" class="pill pri" id="eBh">Конец здесь</button><span class="hint" id="eT"></span></div>
+    <div class="f3"><button type="button" class="pill" id="eTail">Проверить конец</button><button type="button" class="pill" id="eHot">Найти яркий момент</button></div>
     <span class="hint" id="eW" hidden>Сейчас идёт музыка: прослушивание будет слышно в зале.</span></div></div>
   <div class="f3"><button type="button" class="pill" id="eGame"><svg class="i"><use href="#i-mic"/></svg>Добавить в игру</button><button type="button" class="pill" id="ePart"><svg class="i"><use href="#i-cut"/></svg>Сделать из части новую кнопку</button></div>
+  <label>Громкость трека<input type="range" id="eV" min="0" max="100"></label>
   <div class="f">Цвет<div id="eC"></div></div>
   <div class="end"><button type="button" class="pill del" id="eDel">Удалить</button><span class="sp"></span><button type="button" class="pill" data-x>Отмена</button><button class="pill pri" id="eOk">Сохранить</button></div></form></dialog>
 
 <dialog id="dS"><form method="dialog"><h2 id="sH">Раздел</h2>
   <label>Название<input type="text" id="sN" maxlength="40" required placeholder="Например: Конкурсы"></label>
   <label>Когда трек закончился<select id="sA"><option value="stop">Остановиться</option><option value="next">Включить следующий</option><option value="loop">Повторять этот трек</option><option value="game">Игра «Продолжи песню»</option></select></label>
-  <div id="sG" style="display:grid;gap:16px"><label><span>Оригинал звучит и затихает: <span id="gOo"></span></span><input type="range" id="gO" min="2" max="10" step="1"></label>
-  <label>Включить оригинал<select id="gA"><option value="0">Сам, кнопкой</option><option value="5">Через 5 секунд</option><option value="8">Через 8 секунд</option><option value="10">Через 10 секунд</option><option value="15">Через 15 секунд</option><option value="20">Через 20 секунд</option></select></label>
+  <div id="sG" style="display:grid;gap:16px"><label>Включить оригинал<select id="gA"><option value="0">Сам, кнопкой</option><option value="5">Через 5 секунд</option><option value="8">Через 8 секунд</option><option value="10">Через 10 секунд</option><option value="15">Через 15 секунд</option><option value="20">Через 20 секунд</option></select></label>
   <label>Откуда включить оригинал<select id="gM"><option value="cut">С места, где музыка выключилась</option><option value="sync">Как будто песня шла дальше</option></select></label>
   <label>Надпись на проекторе для участника<input type="text" id="gX" maxlength="40"></label></div>
   <label>Громкость раздела<input type="range" id="sV" min="0" max="100"></label>
@@ -207,7 +207,7 @@ kbd{font:600 16px Onest,sans-serif;background:var(--ink);color:#fff;border-radiu
 <dialog id="dO"><form method="dialog"><h2>Настройки</h2>
   <label><span>Плавный переход: <span id="oXo"></span></span><input type="range" id="oX" min="0" max="8" step="0.5"></label>
   <label><span>Кнопка «Тише» оставляет громкость: <span id="oDo"></span></span><input type="range" id="oD" min="0" max="60" step="5"></label>
-  <dl class="keys"><dt><kbd>1 – 9</kbd></dt><dd>треки первого раздела</dd><dt><kbd>Q – P</kbd></dt><dd>треки второго раздела</dd><dt><kbd>A – L</kbd></dt><dd>треки третьего раздела</dd><dt><kbd>Z – M</kbd></dt><dd>треки четвёртого раздела</dd><dt><kbd>Пробел</kbd></dt><dd>пауза и продолжение; в игре выключает музыку и включает оригинал</dd><dt><kbd>0</kbd></dt><dd>тише, пока говорит ведущий</dd><dt><kbd>Esc</kbd></dt><dd>плавно остановить всё</dd><dt><kbd>↑ ↓</kbd></dt><dd>общая громкость</dd></dl>
+  <dl class="keys"><dt><kbd>1 – 9</kbd></dt><dd>треки первого раздела</dd><dt><kbd>Q – P</kbd></dt><dd>треки второго раздела</dd><dt><kbd>A – L</kbd></dt><dd>треки третьего раздела</dd><dt><kbd>Z – M</kbd></dt><dd>треки четвёртого раздела</dd><dt><kbd>1 – 9, Q – P</kbd></dt><dd>песни во вкладке игры</dd><dt><kbd>Пробел</kbd></dt><dd>пауза и продолжение; в игре выключает музыку и включает оригинал</dd><dt><kbd>0</kbd></dt><dd>тише, пока говорит ведущий</dd><dt><kbd>Esc</kbd></dt><dd>плавно остановить всё</dd><dt><kbd>↑ ↓</kbd></dt><dd>общая громкость</dd></dl>
   <p class="hint" id="oM"></p>
   <div class="end"><span class="sp"></span><button class="pill pri">Готово</button></div></form></dialog>
 
@@ -232,7 +232,7 @@ const ROWS=['123456789','QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
 /* ---------- вид ---------- */
 $('stage').innerHTML=SCENE;
 let S={secs:[{id:'bg',name:'Фон',after:'next',vol:60},{id:'aw',name:'Награждение',after:'loop',vol:85},{id:'dn',name:'Танцы',after:'stop',vol:100}],
-  tracks:[],vol:90,xf:2,duck:20,text:'',img:null,mode:'one',go:5,ga:0,gm:'cut',gx:'Продолжай!'};
+  tracks:[],vol:90,xf:2,duck:20,text:'',img:null,mode:'one',go:5,gl:70,ga:0,gm:'cut',gx:'Продолжай!'};
 const GAME={name:'Продолжи песню',after:'game',vol:100}, isG=t=>sec(t.sec)?.after=='game';
 let view='all', db=null, mem=new Map(), urls=new Map();
 const rq=r=>new Promise((y,n)=>{r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});
@@ -252,19 +252,23 @@ let tt,undoEnd;
 function toast(msg,act,fn,ms=5000){clearTimeout(tt);undoEnd?.();undoEnd=null;const b=$('toast'),[s,k]=b.children;s.textContent=msg;k.hidden=!act;k.textContent=act||'';k.onclick=()=>{b.hidden=true;undoEnd=null;fn()};(document.querySelector('dialog[open]')||document.body).append(b);b.hidden=false;if(ms)tt=setTimeout(()=>{b.hidden=true;undoEnd?.();undoEnd=null},ms)}
 
 /* ---------- отрисовка ---------- */
-const keyOf=(si,ti)=>ROWS[si]?.[ti]||'';
+/* клавиши: в игре подряд 1–9, Q–P…, в остальном свой ряд у каждого раздела */
+const plain=()=>S.secs.filter(s=>s.after!='game');
+const keyOf=(s,ti)=>(s.after=='game'?view==s.id&&ROWS.join('')[ti]:ROWS[plain().indexOf(s)]?.[ti])||'';
+const byKey=k=>{const g=sec(view);if(g?.after=='game')return inSec(g.id)[ROWS.join('').indexOf(k)];const i=ROWS.findIndex(x=>x.includes(k)),s=plain()[i];return s&&inSec(s.id)[ROWS[i].indexOf(k)]};
 const lvl=(k,id,v,name,pre)=>`<label class="lv" title="Громкость: ${esc(name)}">${pre}<input type="range" min="0" max="100" value="${v}" style="--v:${v}%" data-${k}="${id}" aria-label="Громкость: ${esc(name)}"><output>${v}%</output></label>`;
+const gs=(k,n,a,b,st,u)=>`<label class="lv">${n}<input type="range" min="${a}" max="${b}" step="${st}" value="${S[k]}" style="--v:${(S[k]-a)/(b-a)*100}%" data-gs="${k}" data-u="${u}"><output>${S[k]}${u}</output></label>`;
 function dress(){for(const t of S.tracks)if(!(t.w>=0&&t.w<12)){const n=Array(12).fill(0);for(const x of S.tracks)if(x.w>=0)n[x.w]+=x.sec==t.sec?50:1;const m=Math.min(...n);t.w=n.indexOf(m);save()}}
 const tile=(t,k)=>`<div class="tile${t.thumb?' v':''}" style="--c:${COL[t.w][0]};--f:${COL[t.w][1]}" data-t="${t.id}" draggable="true">${t.thumb?`<img src="${t.thumb}" alt="">`:''}<button class="hit"><span class="k">${k}<span class="eq"><i></i><i></i><i></i><i></i></span><span class="mc">${ic('mic')}</span></span><span class="n">${esc(t.name)}</span></button>
 <button class="ct" aria-label="Вырезать часть: ${esc(t.name)}" title="Вырезать часть">${ic('cut')}</button><button class="ed" aria-label="Изменить: ${esc(t.name)}" title="Изменить">${ic('more')}</button>${lvl('tv',t.id,t.vol??100,t.name,fmt(Z(t)-A(t)))}<span class="bar"></span></div>`;
 function render(){
   if(view!='all'&&!sec(view))view='all';dress();
-  $('nav').innerHTML=`<button data-v="all" aria-current="${view=='all'}">Все</button>`+S.secs.map(s=>`<button data-v="${s.id}" aria-current="${view==s.id}">${esc(s.name)}<small>${inSec(s.id).length||''}</small></button>`).join('')+`<button class="new" data-v="+" aria-label="Новый раздел" title="Новый раздел">${ic('plus')}</button>`;
-  const q=$('q').value.trim().toLowerCase(), AF={stop:'играет один раз',next:'играет по очереди',loop:'повторяется',game:'музыка выключается, участник поёт дальше'};
-  $('list').innerHTML=S.secs.map((s,si)=>{if(view!='all'&&view!=s.id)return'';
-    const all=inSec(s.id), body=all.map((t,ti)=>q&&!t.name.toLowerCase().includes(q)?'':tile(t,keyOf(si,ti))).join('');
+  $('nav').innerHTML=`<button data-v="all" aria-current="${view=='all'}">Все</button>`+S.secs.filter(s=>s.after!='game').map(s=>`<button data-v="${s.id}" aria-current="${view==s.id}">${esc(s.name)}<small>${inSec(s.id).length||''}</small></button>`).join('')+`<button class="new" data-v="+" aria-label="Новый раздел" title="Новый раздел">${ic('plus')}</button>`+S.secs.filter(s=>s.after=='game').map(s=>`<button class="gt" data-v="${s.id}" aria-current="${view==s.id}">${ic('mic')}${esc(s.name)}<small>${inSec(s.id).length||''}</small></button>`).join('');
+  const q=$('q').value.trim().toLowerCase(), AF={stop:'играет один раз',next:'играет по очереди',loop:'повторяется',game:'музыка остановится на вашей отметке'};
+  $('list').innerHTML=S.secs.map((s,si)=>{if(view!='all'&&view!=s.id||view=='all'&&!q&&s.after=='game')return'';
+    const all=inSec(s.id), body=all.map((t,ti)=>q&&!t.name.toLowerCase().includes(q)?'':tile(t,keyOf(s,ti))).join('');
     if(q&&!body)return'';
-    return `<section class="sec" data-s="${s.id}"><header><h3>${esc(s.name)}</h3><span>${AF[s.after]}</span>${lvl('sv',s.id,s.vol??100,'раздел '+s.name,ic('vol'))}<button class="sq" data-e aria-label="Настроить раздел ${esc(s.name)}" title="Настроить раздел">${ic('more')}</button></header>
+    return `<section class="sec" data-s="${s.id}"><header><h3>${esc(s.name)}</h3><span>${AF[s.after]}</span>${lvl('sv',s.id,s.vol??100,'раздел '+s.name,ic('vol'))}<button class="sq" data-e aria-label="Настроить раздел ${esc(s.name)}" title="Настроить раздел">${ic('more')}</button></header>${s.after=='game'?`<div class="gset">${gs('gl','Громкость продолжения',10,100,5,'%')}${gs('go','Продолжение звучит',2,10,1,' с')}</div>`:''}
 <div class="tiles${view=='all'?'':' big'}">${body}<button class="add" data-add>${ic('plus')}<span>${all.length?'Добавить':'Добавить музыку или видео'}</span></button></div></section>`}).join('')||(q?'<p class="none">Ничего не найдено.</p>':'');
   mark();drawIdle();
 }
@@ -280,7 +284,7 @@ function mark(){const l=live();document.querySelectorAll('.tile').forEach(e=>{co
 /* ---------- звук ---------- */
 let decks=[],cur=null,seq=0,duckOn=false,duckG=1,seeking=false,lock=null,G=null;const wait=new Set();
 const lead=(t,m)=>m=='stop'?(t.end?Math.min(1,(Z(t)-A(t))/3):0):Math.min(S.xf,(Z(t)-A(t))/3);
-function level(d){const v=(d.t.vol??100)/100*(sec(d.t.sec)?.vol??100)/100*S.vol/100;d.el.volume=clamp(Math.sin(d.g*Math.PI/2)*v*duckG*(d.ff?1-d.ft/d.ff:1),0,1)}
+function level(d){const v=(d.t.vol??100)/100*(sec(d.t.sec)?.vol??100)/100*S.vol/100;d.el.volume=clamp(Math.sin(d.g*Math.PI/2)*v*duckG*(d.ff?(1-d.ft/d.ff)*S.gl/100:1),0,1)}
 const live=()=>decks.filter(d=>d.to), deckOf=id=>decks.find(d=>d.to&&d.t.id==id);
 const refocus=d=>{if(cur==d)cur=live().filter(x=>x!=d).at(-1)||null};
 function kill(d){d.dead=true;if(G?.d==d)G=null;decks=decks.filter(x=>x!=d);d.el.onerror=d.el.onended=null;d.el.pause();d.el.remove();d.el.removeAttribute('src');d.el.load();d.pv?.remove();refocus(d)}
@@ -315,7 +319,7 @@ function setMode(m){S.mode=m;for(const b of document.querySelectorAll('#mode but
 function gStop(auto){const d=G.d;G.c=auto?Z(d.t):d.el.currentTime;G.ph='sing';G.at=d.at=performance.now();d.paused=true;d.el.pause();mark();drawIdle()}
 function gOrig(){const d=G.d,n=performance.now(),D=d.el.duration||d.t.dur;const p=Math.min(S.gm=='sync'?G.c+(n-G.at)/1000:G.c,Math.max(0,D-S.go));G.ph='orig';d.at=n;d.ff=S.go;d.ft=0;d.g=1;d.paused=false;d.el.currentTime=p;level(d);d.el.play().catch(()=>{});mark();drawIdle()}
 const gNext=()=>{if(G.ph=='play')gStop();else if(G.ph=='sing')gOrig()};
-function gTick(){const d=G.d,n=performance.now();let s;if(G.ph=='play')s='Выключится через '+fmt(Z(d.t)-d.el.currentTime);else if(G.ph=='sing'){const x=(n-G.at)/1000;s='Участник поёт: '+Math.floor(x)+' с';if(S.ga&&x>=S.ga)return gOrig()}else s='Звучит оригинал';if($('nowS').textContent!=s)$('nowS').textContent=s;gPaint()}
+function gTick(){const d=G.d,n=performance.now();let s;if(G.ph=='play')s='Выключится через '+fmt(Z(d.t)-d.el.currentTime);else if(G.ph=='sing'){const x=(n-G.at)/1000;s='Участник поёт: '+Math.floor(x)+' с';if(S.ga&&x>=S.ga)return gOrig()}else s='Продолжение, громкость '+S.gl+'%';if($('nowS').textContent!=s)$('nowS').textContent=s;gPaint()}
 function gPaint(){const x=G?.ph=='sing'?(performance.now()-G.at)/1000:0,txt=G?(G.ph=='sing'?S.gx.trim()||'Продолжай!':G.d.t.name):'',num=G?.ph=='sing'?String(S.ga?Math.max(1,Math.ceil(S.ga-x)):Math.floor(x)):'',L=Math.max(...txt.split(/\s+/).map(w=>w.length),txt.length/2,1);
   for(const c of[$('stage'),alive()&&pw.document.getElementById('s')])if(c){c.classList.toggle('g',!!G);c.classList.toggle('sing',G?.ph=='sing');if(!G)continue;const m=c.querySelector('.gm'),[,b,q]=m.children;if(b.textContent!=txt)b.textContent=txt;if(q.textContent!=num)q.textContent=num;m.style.setProperty('--gs',Math.min(14,86/(L*.74))+'cqw');m.style.setProperty('--fd',G.d.ff?Math.max(.04,1-G.d.ft/G.d.ff):1)}}
 
@@ -411,7 +415,7 @@ async function addFiles(files,sid){const bad=[],mute=[],cuts=[];let ok=0,i=0,ful
   else if(bad.length)toast(`Не читается: ${bad.join(', ')}. Подойдут MP3, M4A, WAV, MP4 (H.264) и WebM.`,0,0,12000);
   else if(mute.length)toast(`Есть только звук, картинка не читается: ${mute.join(', ')}. Сохраните видео в MP4 (H.264).`,0,0,12000);
   else toast(`Добавлено: ${pl(ok,'файл','файла','файлов')}`,0,0,2500);
-  for(const t of cuts)if(!t.end)await autoCut(t);
+  for(const t of cuts)if(!t.end)await autoCut(t);if(cuts.length==1&&!cur&&!document.querySelector('dialog[open]'))dlgT(cuts[0].id);
   try{navigator.storage?.persist?.()}catch{}}
 let pickTo=null;const pick=s=>{pickTo=s;$('pick').value='';$('pick').click()};
 $('pick').onchange=e=>e.target.files.length&&addFiles(e.target.files,pickTo);
@@ -428,15 +432,16 @@ async function dlgT(id){const t=trk(id);if(!t)return;E={t,a:A(t),b:Z(t),stop:0,p
   const loop=()=>{if(E!=me)return;if(!el.paused){edPos();if(el.currentTime>=E.stop)el.pause()}requestAnimationFrame(loop)};loop();
   try{el.src=await urlOf(t.fid);el.currentTime=me.a}catch{return toast('Файл этого трека не найден')}
   try{const p=await peaksOf(t);if(E!=me)return;E.p=p;$('wL').hidden=true;edDraw()}catch{if(E==me)$('wL').textContent='Волну показать не получилось, но вырезать можно'}}
-function edMode(){const g=eG();$('eH').textContent=g?'Какую часть играть до тишины':'Вырезать часть';$('eBl').textContent=g?'Музыка выключится':'Конец';$('eBh').textContent=g?'Выключить здесь':'Конец здесь';$('eTail').textContent=g?'Проверить момент':'Проверить конец';$('eGame').hidden=g}
+function edMode(){const g=eG();$('eBl').textContent=g?'Музыка остановится, мин:сек':'Конец, мин:сек';$('eBh').textContent=g?'Остановить здесь':'Конец здесь';$('eTail').textContent=g?'Проверить остановку':'Проверить конец';$('eGame').hidden=g}
 const edBtn=()=>{const p=E&&!E.el.paused;$('ePlay').innerHTML=ic(p?'pause':'play')+(p?'Пауза':'Прослушать')};
 const edPos=()=>{if(!E)return;const c=E.el.currentTime;$('wP').style.left=c/E.t.dur*100+'%';$('eT').textContent=fm1(c)+' из '+fmt(E.t.dur)};
 function edDraw(){const D=E.t.dur;$('eA').value=fm1(E.a);$('eB').value=fm1(E.b);for(const[i,v]of[['wA',E.a],['wB',E.b]]){$(i).style.left=v/D*100+'%';$(i).setAttribute('aria-valuenow',Math.round(v));$(i).setAttribute('aria-valuemax',Math.round(D));$(i).setAttribute('aria-valuetext',fm1(v))}edPos();
   const c=$('wv').querySelector('canvas'),r=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;c.width=W*r;c.height=H*r;const x=c.getContext('2d');x.scale(r,r);const p=E.p,n=Math.floor(W/4);
   for(let i=0;i<n;i++){let v=6;if(p){const a=Math.floor(i/n*p.length),b=Math.max(a+1,Math.floor((i+1)/n*p.length));let m=0;for(let k=a;k<b;k++)m=Math.max(m,p[k]||0);v=Math.max(3,m/255*(H-14))}const s=(i+.5)/n*D;x.fillStyle=s>=E.a&&s<=E.b?'#07301f':'#b9cac1';x.fillRect(i*4,(H-v)/2,3,v)}}
 function edSet(a,b){const D=E.t.dur;if(isNaN(a)||isNaN(b))toast('Время пишется так: 1:25,5');else if(clamp(b,0,D)-clamp(a,0,D)<.5)toast('Конец должен быть позже начала');else{E.a=clamp(a,0,D);E.b=clamp(b,0,D)}edDraw()}
+/* в игре можно слушать дальше отметки, чтобы поставить новую */
 const edPlay=(from,to)=>{const e=E.el;E.stop=to;e.currentTime=from;e.volume=.8;e.play().catch(()=>{})};
-$('ePlay').onclick=()=>{const e=E.el,c=e.currentTime;if(!e.paused)return e.pause();edPlay(c<E.a||c>=E.b-.2?E.a:c,E.b)};
+$('ePlay').onclick=()=>{const e=E.el,c=e.currentTime;if(!e.paused)return e.pause();edPlay(eG()?(c>=E.t.dur-.3?E.a:c):c<E.a||c>=E.b-.2?E.a:c,eG()?E.t.dur:E.b)};
 $('eTail').onclick=()=>edPlay(Math.max(E.a,E.b-3),E.b);
 $('eA').onchange=e=>edSet(parse(e.target.value),E.b);$('eB').onchange=e=>edSet(E.a,parse(e.target.value));
 $('eAh').onclick=()=>edSet(E.el.currentTime,E.b);$('eBh').onclick=()=>edSet(E.a,E.el.currentTime);
@@ -457,11 +462,11 @@ $('dT').onclose=()=>{if(E){E.el.pause();E.el.removeAttribute('src');E.el.load();
 /* ---------- окно раздела ---------- */
 let Q=null;
 function dlgS(id){Q=id?sec(id):null;$('sH').textContent=Q?'Раздел':'Новый раздел';
-  $('sN').value=Q?.name||'';$('sA').value=Q?.after||'stop';$('sV').value=Q?.vol??100;vv($('sV'));$('gO').value=S.go;vv($('gO'));$('gA').value=S.ga;$('gM').value=S.gm;$('gX').value=S.gx;gForm();$('sDel').hidden=$('sMv').hidden=!Q;$('sMv').style.display=Q?'':'none';$('sDel').disabled=S.secs.length<2;
+  $('sN').value=Q?.name||'';$('sA').value=Q?.after||'stop';$('sV').value=Q?.vol??100;vv($('sV'));$('gA').value=S.ga;$('gM').value=S.gm;$('gX').value=S.gx;gForm();$('sDel').hidden=$('sMv').hidden=!Q;$('sMv').style.display=Q?'':'none';$('sDel').disabled=S.secs.length<2;
   $('dS').showModal()}
-const gForm=()=>{$('sG').style.display=$('sA').value=='game'?'grid':'none';$('gOo').textContent=$('gO').value+' с'};
-$('sA').onchange=gForm;$('gO').addEventListener('input',gForm);
-$('dS').querySelector('form').onsubmit=()=>{const o={name:$('sN').value.trim()||'Раздел',after:$('sA').value,vol:+$('sV').value};if(o.after=='game'){S.go=+$('gO').value;S.ga=+$('gA').value;S.gm=$('gM').value;S.gx=$('gX').value.trim()||'Продолжай!'}if(Q)Object.assign(Q,o);else S.secs.push({id:uid(),...o});save();render()};
+const gForm=()=>{$('sG').style.display=$('sA').value=='game'?'grid':'none'};
+$('sA').onchange=gForm;
+$('dS').querySelector('form').onsubmit=()=>{const o={name:$('sN').value.trim()||'Раздел',after:$('sA').value,vol:+$('sV').value};if(o.after=='game'){S.ga=+$('gA').value;S.gm=$('gM').value;S.gx=$('gX').value.trim()||'Продолжай!'}if(Q)Object.assign(Q,o);else S.secs.push({id:uid(),...o});save();render()};
 $('sDel').onclick=()=>{const g=Q;$('dS').close();remove(inSec(g.id),()=>{S.secs=S.secs.filter(s=>s!=g)})};
 const mvS=d=>{const i=S.secs.indexOf(Q),j=i+d;if(j<0||j>=S.secs.length)return;S.secs.splice(i,1);S.secs.splice(j,0,Q);save();render()};$('sUp').onclick=()=>mvS(-1);$('sDn').onclick=()=>mvS(1);
 
@@ -471,7 +476,7 @@ document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v=='+')return dlgS();view=b.dataset.v;$('q').value='';render();$('main').scrollTop=0};
 $('list').onclick=e=>{if(e.target.closest('.lv'))return;const s=e.target.closest('.sec')?.dataset.s,t=e.target.closest('.tile')?.dataset.t;if(e.target.closest('[data-add]'))pick(s);else if(e.target.closest('[data-e]'))dlgS(s);else if(e.target.closest('.ed,.ct'))dlgT(t);else if(t)hit(t)};
 $('list').oncontextmenu=e=>{const t=e.target.closest('.tile');if(t){e.preventDefault();dlgT(t.dataset.t)}};
-$('list').addEventListener('input',e=>{const i=e.target,v=+i.value,o=i.dataset.tv?trk(i.dataset.tv):i.dataset.sv&&sec(i.dataset.sv);if(!o)return;o.vol=v;i.style.setProperty('--v',v+'%');i.nextElementSibling.textContent=v+'%';decks.forEach(level);save()});
+$('list').addEventListener('input',e=>{const i=e.target,v=+i.value;if(i.dataset.gs){S[i.dataset.gs]=v;vv(i);i.nextElementSibling.textContent=v+i.dataset.u;decks.forEach(level);return save()}const o=i.dataset.tv?trk(i.dataset.tv):i.dataset.sv&&sec(i.dataset.sv);if(!o)return;o.vol=v;i.style.setProperty('--v',v+'%');i.nextElementSibling.textContent=v+'%';decks.forEach(level);save()});
 $('list').addEventListener('pointerdown',e=>{const t=e.target.closest('.lv')&&e.target.closest('.tile');if(t){t.draggable=false;addEventListener('pointerup',()=>{t.draggable=true;e.target.blur?.()},{once:true})}});
 $('mode').onclick=e=>{const m=e.target.dataset.m;if(m&&m!=S.mode)setMode(m)};
 $('q').oninput=render;$('pp').onclick=pause;$('stop').onclick=stop;$('gb').onclick=()=>G&&gNext();$('duck').onclick=()=>setDuck(!duckOn);
@@ -492,7 +497,7 @@ function keys(e){if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest?.('input[ty
   if(c=='Space'){e.preventDefault();if(!e.repeat)pause();return}
   if((c=='ArrowUp'||c=='ArrowDown')&&e.target.type!='range'){e.preventDefault();return setVol(S.vol+(c=='ArrowUp'?5:-5))}
   if(e.repeat)return;if(c=='Escape')return stop();if(c=='Digit0')return setDuck(!duckOn);
-  const k=/^(Digit|Key)(.)$/.exec(c)?.[2],si=k?ROWS.findIndex(r=>r.includes(k)):-1;if(si<0||!S.secs[si])return;const t=inSec(S.secs[si].id)[ROWS[si].indexOf(k)];if(t)hit(t.id)}
+  const k=/^(Digit|Key)(.)$/.exec(c)?.[2],t=k&&byKey(k);if(t)hit(t.id)}
 addEventListener('keydown',keys);
 document.querySelectorAll('dialog input[type=range]').forEach(e=>e.addEventListener('input',()=>vv(e)));
 addEventListener('resize',garland);garland();
