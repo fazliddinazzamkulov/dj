@@ -10,7 +10,9 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   // Песни страница хранит сама, вторая копия не нужна.
   if (u.pathname.includes('/songs/')) return;
-  const net = fetch(e.request).then(r => {
+  // Страницу всегда спрашиваем у сайта заново, иначе браузер до 10 минут показывает старую.
+  const page = e.request.mode === 'navigate';
+  const net = (page ? fetch(u.href, { cache: 'no-cache' }) : fetch(e.request)).then(r => {
     if (r.ok) { const copy = r.clone(); e.waitUntil(caches.open(C).then(c => c.put(e.request, copy))); }
     return r;
   });

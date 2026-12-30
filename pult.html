@@ -323,6 +323,8 @@ async function play(t,from){
   const silent=!decks.length||gm, d={el,t,vid,g:silent?1:0,to:1,sp:1/Math.max(.05,from?S.xf:Math.min(S.xf,.4)),paused:false,at:performance.now()}, focus=!from||cur==from;
   el.onerror=()=>{if(!d.dead){kill(d);mark();drawIdle();toast(`«${t.name}» не читается в браузере. Подойдут MP3, M4A, WAV, MP4 и WebM.`)}};
   el.onended=()=>{if(d.to&&!d.done)finish(d);else if(!d.to)kill(d)};
+  /* второй сторож остановки, если таймер страницы притормозил */
+  if(gm)el.ontimeupdate=()=>{if(G?.d==d&&G.ph=='play'&&!d.paused&&!seeking&&el.currentTime>=Z(t)-.02)gStop(true)};
   if(A(t))el.currentTime=A(t);
   for(const x of[...decks])if(x.to&&(from?x==from:one)||x.to&&vid&&x.vid)fadeOut(x,gm?Math.min(S.xf,.8):S.xf);
   decks.push(d);if(focus||!cur)cur=d;if(gm)G={d,ph:'play'};level(d);
@@ -547,7 +549,7 @@ if(location.protocol=='https:')navigator.serviceWorker?.register('sw.js').catch(
   if((S.gv||0)<2){S.gv=2;if(S.gl==70)S.gl=50;if(S.go==5)S.go=11;if(!S.secs.some(s=>s.after=='game'))S.secs.push({id:uid(),...GAME});save()}
   if(S.gv<3){S.gv=3;toFan();save()}
   if(db)try{const ks=new Set(await rq(db.transaction('files').objectStore('files').getAllKeys())),lost=S.tracks.filter(t=>t.fid.startsWith('g-')&&!ks.has(t.fid));if(lost.length){S.tracks=S.tracks.filter(t=>!lost.includes(t));S.gsd=(S.gsd||[]).filter(x=>!lost.some(t=>t.fid=='g-'+x));save()}}catch{}
-  await loadImg();setVol(S.vol);setMode(S.mode);pjUi();const hk=/^#([a-z0-9]{8,30})$/.exec(location.hash)?.[1];if(hk){history.replaceState(null,'',location.pathname);const g=lost1(GS).length?S.secs.find(s=>s.after=='game'):sec('fan');if(g)view=g.id}render();const c=hk||code();if(c&&left().length)getSongs(c)})();
+  await loadImg();setVol(S.vol);setMode(S.mode);pjUi();if(location.hash=='#igra'){const s=S.secs.find(s=>s.after=='game');if(s)view=s.id}const hk=/^#([a-z0-9]{8,30})$/.exec(location.hash)?.[1];if(hk){history.replaceState(null,'',location.pathname);const g=lost1(GS).length?S.secs.find(s=>s.after=='game'):sec('fan');if(g)view=g.id}render();const c=hk||code();if(c&&left().length)getSongs(c)})();
 }
 </script>
 </body>

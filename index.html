@@ -12,20 +12,22 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;font:500 clamp(17px,1.5vw,24px)/1.35 Onest,system-ui,sans-serif;color:#fff;background:#0a64d8}
-main{height:100%;display:grid;grid-template-columns:1fr 1fr}
-a{color:inherit;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,4vw,64px);overflow:hidden;position:relative}
+main{height:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+a{color:inherit;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,3vw,56px);overflow:hidden;position:relative}
 .dj{background:#0a64d8}
+.game{background:#ffc531;color:#07301f}
 .box{background:#0b4f3c}
 svg{flex:1;min-height:0;width:100%;margin-bottom:clamp(16px,4vh,48px);display:block;overflow:visible}
-h1,h2{font:900 clamp(30px,4.4vw,76px)/1.05 Montserrat,system-ui,sans-serif;margin:0}
+h1,h2{font:900 clamp(28px,3.2vw,62px)/1.05 Montserrat,system-ui,sans-serif;margin:0}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 p{margin:.6em 0 0;max-width:30em}
-a:focus-visible{outline:6px solid #fff;outline-offset:-14px}
-.k,.lid{transition:transform .25s}
+a:focus-visible{outline:6px solid currentColor;outline-offset:-14px}
+.k,.lid,.mic{transition:transform .25s}
+.mic{transform-box:view-box;transform-origin:200px 280px}
 .lid{transform-box:view-box;transform-origin:46px 120px}
-@media(hover:hover){a:hover .lid{transform:translateY(-14px) rotate(-5deg)}a:hover .k1{transform:translateY(-70px)}a:hover .k2{transform:translateY(60px)}a:hover .k3{transform:translateY(-40px)}}
-@media(max-aspect-ratio:1/1){main{grid-template-columns:none;grid-template-rows:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){.k,.lid{transition:none}}
+@media(hover:hover){a:hover .mic{transform:rotate(-9deg)}a:hover .lid{transform:translateY(-14px) rotate(-5deg)}a:hover .k1{transform:translateY(-70px)}a:hover .k2{transform:translateY(60px)}a:hover .k3{transform:translateY(-40px)}}
+@media(max-aspect-ratio:1/1){main{grid-template-columns:none;grid-template-rows:repeat(3,1fr)}a{padding-block:18px}svg{margin-bottom:10px}p{margin-top:.3em}}
+@media(prefers-reduced-motion:reduce){.k,.lid,.mic{transition:none}}
 </style>
 </head>
 <body>
@@ -41,6 +43,14 @@ a:focus-visible{outline:6px solid #fff;outline-offset:-14px}
     </svg>
     <h2>DJ пульт</h2>
     <p>Фон, награждение, танцы и видео на проектор</p>
+  </a>
+  <a class="game" href="pult.html#igra">
+    <svg viewBox="0 0 400 300" aria-hidden="true">
+      <g stroke="#e8392e" stroke-width="18" stroke-linecap="round"><path d="M42 128v44M88 92v116M312 92v116M358 128v44"/></g>
+      <g class="mic"><path d="M130 122v26a70 70 0 0 0 140 0v-26M200 218v56M154 276h92" fill="none" stroke="#07301f" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><rect x="156" y="18" width="88" height="164" rx="44" fill="#07301f"/><path d="M178 70h44M178 98h44M178 126h44" stroke="#ffc531" stroke-width="8" stroke-linecap="round"/></g>
+    </svg>
+    <h2>Продолжи песню</h2>
+    <p>Музыка останавливается, участник поёт дальше</p>
   </a>
   <a class="box" href="boxes.html">
     <svg viewBox="0 0 400 300" aria-hidden="true">
