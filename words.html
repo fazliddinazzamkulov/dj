@@ -140,7 +140,7 @@ header h1{font-size:clamp(25px,3.100vw,52px);font-weight:900;flex:1}
 <dialog id="set" aria-labelledby="setH"><div class="w">
   <div class="top"><h2 id="setH">Баптау</h2><button id="bClose" aria-label="Жабу"><svg class="i"><use href="#x"/></svg></button></div>
   <p>Мұнда жауаптар көрінеді, экранды оқушыларға көрсетпеңіз.</p>
-  <div class="acts"><button id="bAdd">Сөз қосу</button><label>Уақыт<select id="time"><option value="20">20 секунд</option><option value="30">30 секунд</option><option value="45">45 секунд</option><option value="60">60 секунд</option></select></label><label><input type="checkbox" id="snd">Дыбыс</label><button id="bMix">Араластыру</button><button id="bReset">Қайта бастау</button></div>
+  <div class="acts"><button id="bAdd">Сөз қосу</button><label>Уақыт<select id="time"><option value="20">20 секунд</option><option value="30">30 секунд</option><option value="45">45 секунд</option><option value="60">1 минут</option><option value="90">1,5 минут</option><option value="120">2 минут</option></select></label><label><input type="checkbox" id="snd">Дыбыс</label><button id="bMix">Араластыру</button><button id="bReset">Қайта бастау</button></div>
   <p id="msg" role="status" hidden></p><div id="list"></div>
 </div></dialog>
 
@@ -160,7 +160,8 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a
 const mixed=w=>{const b=bare(w);let m=b;for(let i=0;i<30&&m===b;i++)m=shuffle([...b]).join('');return m};
 let S;try{S=JSON.parse(localStorage.getItem('wordbox'))}catch{}
 const reorder=()=>{S.order=shuffle(S.words.map(w=>w.id));S.used=[];S.ok=[]};
-if(S?.v!==1||!S.words){S={v:1,time:30,snd:true,words:START.map((w,i)=>({id:'w'+i,w:w[0],m:w[1]}))};reorder()}
+if(S?.v!==1||!S.words){S={v:1,t1:1,time:60,snd:true,words:START.map((w,i)=>({id:'w'+i,w:w[0],m:w[1]}))};reorder()}
+if(!S.t1){S.t1=1;if(S.time===30)S.time=60}
 const save=()=>{try{localStorage.setItem('wordbox',JSON.stringify(S))}catch{}};
 
 /* ---------- дыбыс ---------- */
