@@ -274,8 +274,12 @@ let gLoad='';const lost1=l=>l.filter(x=>!(S.gsd||[]).includes(x[0])),left=()=>lo
 const toFan=()=>{let s=sec('fan');if(!s)S.secs.push(s={id:'fan',name:'Фанфары',after:'loop',vol:100});return s};
 const code=v=>{try{if(v!=null)localStorage.setItem('dj-game-code',v);return localStorage.getItem('dj-game-code')||''}catch{return v||''}};
 const gBox=l=>!lost1(l).length?'':gLoad?`<div class="gcode"><span>${gLoad}</span></div>`:`<form class="gcode" id="gc"><span>Готовых мелодий: ${lost1(l).length}. Введите код, и они загрузятся.</span><input type="text" id="gcI" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Код"><button class="pill">Загрузить</button></form>`;
-async function getSongs(c){if(gLoad)return;const todo=left(),n=todo.length;let i=0,k;if(!n)return;
-  try{const te=new TextEncoder(),raw=await crypto.subtle.importKey('raw',te.encode(c),'PBKDF2',false,['deriveKey']);k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:te.encode('dj-pult-game-2027'),iterations:600000},raw,{name:'AES-GCM',length:256},false,['decrypt'])}catch{return toast('Этот браузер не может открыть песни. Откройте сайт в новом Chrome или Edge.')}
+/* короткий код открывает длинный, которым закрыты песни */
+const SHORT='Tpv7p/ew79DasuzopkOMekOAHM/FNQPkbFWNyTtjZBzXXJ04NQ2VDA==';
+async function getSongs(c){if(gLoad)return;const todo=left(),n=todo.length;let i=0,k;if(!n)return;c=c.trim().toLowerCase();
+  gLoad='Проверяю код';render();
+  try{const te=new TextEncoder();if(c.length<8){const b=Uint8Array.from(atob(SHORT),x=>x.charCodeAt(0)),r=await crypto.subtle.importKey('raw',te.encode(c),'PBKDF2',false,['deriveKey']),w=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:te.encode('dj-pult-short'),iterations:2000000},r,{name:'AES-GCM',length:256},false,['decrypt']);try{c=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},w,b.slice(12)))}catch{gLoad='';render();return toast('Код неверный. Проверьте буквы.')}}
+  const raw=await crypto.subtle.importKey('raw',te.encode(c),'PBKDF2',false,['deriveKey']);k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:te.encode('dj-pult-game-2027'),iterations:600000},raw,{name:'AES-GCM',length:256},false,['decrypt'])}catch{gLoad='';render();return toast('Этот браузер не может открыть песни. Откройте сайт в новом Chrome или Edge.')}
   let temp=false;try{for(const[id,name,a,b,chk,dur,off,vol]of todo){gLoad=`Загружаю музыку: ${i} из ${n}`;render();
     let q;for(let j=0;j<3&&!q;j++)try{const f=await fetch('songs/game/'+id+'.dat');if(!f.ok)throw 0;q=await f.arrayBuffer()}catch{await new Promise(y=>setTimeout(y,900))}
     if(!q){toast('Музыка загрузилась не вся. Проверьте интернет и обновите страницу.',0,0,9000);break}
@@ -551,7 +555,7 @@ if(location.protocol=='https:')navigator.serviceWorker?.register('sw.js').catch(
   if((S.gv||0)<2){S.gv=2;if(S.gl==70)S.gl=50;if(S.go==5)S.go=11;if(!S.secs.some(s=>s.after=='game'))S.secs.push({id:uid(),...GAME});save()}
   if(S.gv<3){S.gv=3;toFan();save()}
   if(db)try{const ks=new Set(await rq(db.transaction('files').objectStore('files').getAllKeys())),lost=S.tracks.filter(t=>t.fid.startsWith('g-')&&!ks.has(t.fid));if(lost.length){S.tracks=S.tracks.filter(t=>!lost.includes(t));S.gsd=(S.gsd||[]).filter(x=>!lost.some(t=>t.fid=='g-'+x));save()}}catch{}
-  await loadImg();setVol(S.vol);setMode(S.mode);pjUi();if(location.hash=='#igra'){const s=S.secs.find(s=>s.after=='game');if(s)view=s.id}const hk=/^#([a-z0-9]{8,30})$/.exec(location.hash)?.[1];if(hk){history.replaceState(null,'',location.pathname);const g=lost1(GS).length?S.secs.find(s=>s.after=='game'):sec('fan');if(g)view=g.id}render();const c=hk||code();if(c&&left().length)getSongs(c)})();
+  await loadImg();setVol(S.vol);setMode(S.mode);pjUi();if(location.hash=='#igra'){const s=S.secs.find(s=>s.after=='game');if(s)view=s.id}const hk=/^#([a-z0-9]{6,30})$/.exec(location.hash)?.[1];if(hk){history.replaceState(null,'',location.pathname);const g=lost1(GS).length?S.secs.find(s=>s.after=='game'):sec('fan');if(g)view=g.id}render();const c=hk||code();if(c&&left().length)getSongs(c)})();
 }
 </script>
 <script src="ekran.js" data-no-saver></script>
