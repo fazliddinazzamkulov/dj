@@ -28,15 +28,16 @@ a:focus-visible{outline:6px solid currentColor;outline-offset:-14px}
 @media(hover:hover){a:hover .mic{transform:rotate(-9deg)}a:hover .lid{transform:translateY(-14px) rotate(-5deg)}a:hover .k1{transform:translateY(-70px)}a:hover .k2{transform:translateY(60px)}a:hover .k3{transform:translateY(-40px)}}
 @media(max-aspect-ratio:1/1){main{grid-template-columns:none;grid-template-rows:repeat(3,1fr)}a{padding-block:18px}svg{margin-bottom:10px}p{margin-top:.3em}}
 @media(prefers-reduced-motion:reduce){.k,.lid,.mic{transition:none}}
-#bFull{position:absolute;z-index:1;top:clamp(14px,2vw,32px);right:clamp(14px,2vw,32px);height:58px;padding:0 24px 0 20px;border:0;border-radius:29px;background:#fff;color:#07301f;font:600 19px/1 Onest,system-ui,sans-serif;display:flex;align-items:center;gap:12px;cursor:pointer}
-#bFull[hidden]{display:none}#bFull svg{flex:none;width:26px;height:26px;margin:0;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#bFull.is-full{padding:0 16px;background:#07301f;color:#fff}#bFull.is-full span{display:none}#bFull:focus-visible{outline:4px solid #ffc531;outline-offset:3px}
+#tools{position:absolute;z-index:1;top:clamp(14px,2vw,32px);right:clamp(14px,2vw,32px);display:flex;gap:10px}
+#tools button{height:58px;padding:0 24px 0 20px;border:0;border-radius:29px;background:#fff;color:#07301f;font:600 19px/1 Onest,system-ui,sans-serif;display:flex;align-items:center;gap:12px;cursor:pointer}
+#tools [hidden]{display:none}#tools svg{flex:none;width:26px;height:26px;margin:0;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#tools .is-full{padding:0 16px;background:#07301f;color:#fff}#bFull.is-full span{display:none}#tools button:focus-visible{outline:4px solid #ffc531;outline-offset:3px}
 #game{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:5;background:#0b4f3c}
 </style>
 </head>
 <body>
 <h1>Что включаем?</h1>
-<button id="bFull" aria-label="Во весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Во весь экран</span></button>
+<div id="tools"><button id="bFon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500v19M3.800 7.200l16.400 9.600M20.200 7.200L3.800 16.800M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500"/></svg>Фон</button><button id="bFull" aria-label="Во весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Во весь экран</span></button></div>
 <main>
   <a class="dj" href="pult.html">
     <svg viewBox="0 0 400 300" aria-hidden="true">

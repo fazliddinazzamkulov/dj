@@ -106,6 +106,8 @@ if (!document.currentScript.hasAttribute('data-no-saver')) {
     const b = box; b.classList.add('go'); setTimeout(() => { b.remove(); box = null; act(); awake(); back?.focus?.({ preventScroll: true }) }, calm ? 60 : 820);
   }
   addEventListener('resize', size);
+  // Кнопка «Фон»: заставка сразу, не дожидаясь минуты.
+  const bs = document.getElementById('bFon'); if (bs) bs.onclick = () => { full(true); show() };
   addEventListener('keydown', e => { if (!box || e.key.startsWith('F') || e.key === 'Escape') return; e.stopImmediatePropagation(); if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat && !box.classList.contains('go')) hide() } }, true);
 }
 }
