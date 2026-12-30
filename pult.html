@@ -91,7 +91,8 @@ main{overflow-y:auto;padding:0 12px 24px 28px;scrollbar-color:#3c7a67 transparen
 .tile .bar{position:absolute;left:14px;right:14px;bottom:5px;height:5px;border-radius:3px;transform-origin:left;transform:scaleX(0);background:currentColor}.tile.v .bar{color:#fff;bottom:9px}.tile.v .lv{bottom:13px}
 .tile.before{box-shadow:-6px 0 0 -1px var(--lime)}.tile.after{box-shadow:6px 0 0 -1px var(--lime)}.tile.drag{opacity:.35}
 .add{background:var(--deep);font-weight:600;font-size:18px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;line-height:1.200}.add .i{width:44px;height:44px;color:var(--lime);stroke-width:3}.add:hover{background:var(--ink)}
-.gset{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 16px}.gset .lv{background:var(--deep);border-radius:18px;padding:10px 18px;font-size:17px;font-weight:600;flex:1 1 300px;max-width:460px;white-space:nowrap;gap:14px}.gset .lv output{width:50px}
+.gset{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 16px}.gset .lv{background:var(--deep);border-radius:18px;padding:10px 18px;font-size:17px;font-weight:600;flex:1 1 300px;max-width:460px;white-space:nowrap;gap:14px}.gset .lv output{width:auto;min-width:50px}
+.gcode{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--deep);border-radius:20px;padding:16px 20px;margin:0 0 16px;font-size:19px;font-weight:600}.gcode span{flex:1 1 260px}.gcode input{height:50px;width:220px;border:0;border-radius:14px;background:#fff;color:var(--ink);padding:0 16px}.gcode .pill{background:var(--lime);color:var(--ink)}
 .none{font-size:22px;padding:30px 0}
 </style>
 <main id="main"><div id="list"></div></main>
@@ -179,6 +180,7 @@ kbd{font:600 16px Onest,sans-serif;background:var(--ink);color:#fff;border-radiu
   <div class="f"><span id="eH">Обрезать по времени</span><div id="edBox"><div id="edM"></div>
     <div class="f2"><div class="f"><span>Начало, мин:сек</span><div class="st"><button type="button" data-n="a-" aria-label="Начало раньше">−</button><input type="text" id="eA" inputmode="decimal" aria-label="Начало"><button type="button" data-n="a+" aria-label="Начало позже">+</button></div></div>
       <div class="f"><span id="eBl">Конец</span><div class="st"><button type="button" data-n="b-" aria-label="Конец раньше">−</button><input type="text" id="eB" inputmode="decimal" aria-label="Конец"><button type="button" data-n="b+" aria-label="Конец позже">+</button></div></div></div>
+    <div class="f" id="eKf"><span>Проверка звучит до, мин:сек</span><div class="st"><button type="button" data-n="k-" aria-label="Проверка короче">−</button><input type="text" id="eK" inputmode="decimal" aria-label="Проверка звучит до"><button type="button" data-n="k+" aria-label="Проверка длиннее">+</button></div></div>
     <div id="wv"><canvas></canvas><span id="wL">Рисую звук…</span><i id="wP"></i><button type="button" id="wA" role="slider" aria-label="Начало" title="Начало"></button><button type="button" id="wB" role="slider" aria-label="Конец" title="Конец"></button></div>
     <div class="f3"><button type="button" class="pill" id="ePlay"></button><button type="button" class="pill" id="eAh">Начало здесь</button><button type="button" class="pill pri" id="eBh">Конец здесь</button><span class="hint" id="eT"></span></div>
     <div class="f3"><button type="button" class="pill" id="eTail">Проверить конец</button><button type="button" class="pill" id="eHot">Найти яркий момент</button></div>
@@ -191,8 +193,8 @@ kbd{font:600 16px Onest,sans-serif;background:var(--ink);color:#fff;border-radiu
 <dialog id="dS"><form method="dialog"><h2 id="sH">Раздел</h2>
   <label>Название<input type="text" id="sN" maxlength="40" required placeholder="Например: Конкурсы"></label>
   <label>Когда трек закончился<select id="sA"><option value="stop">Остановиться</option><option value="next">Включить следующий</option><option value="loop">Повторять этот трек</option><option value="game">Игра «Продолжи песню»</option></select></label>
-  <div id="sG" style="display:grid;gap:16px"><label>Включить оригинал<select id="gA"><option value="0">Сам, кнопкой</option><option value="5">Через 5 секунд</option><option value="8">Через 8 секунд</option><option value="10">Через 10 секунд</option><option value="15">Через 15 секунд</option><option value="20">Через 20 секунд</option></select></label>
-  <label>Откуда включить оригинал<select id="gM"><option value="cut">С места, где музыка выключилась</option><option value="sync">Как будто песня шла дальше</option></select></label>
+  <div id="sG" style="display:grid;gap:16px"><label>Включить проверку<select id="gA"><option value="0">Сам, кнопкой</option><option value="-1">Когда закончится часть участника</option><option value="5">Через 5 секунд</option><option value="8">Через 8 секунд</option><option value="10">Через 10 секунд</option><option value="15">Через 15 секунд</option><option value="20">Через 20 секунд</option></select></label>
+  <label>Откуда начать проверку<select id="gM"><option value="cut">С места, где музыка выключилась</option><option value="sync">Как будто песня шла дальше</option></select></label>
   <label>Надпись на проекторе для участника<input type="text" id="gX" maxlength="40"></label></div>
   <label>Громкость раздела<input type="range" id="sV" min="0" max="100"></label>
   <div class="f2" id="sMv"><button type="button" class="pill" id="sUp">Поднять выше</button><button type="button" class="pill" id="sDn">Опустить ниже</button></div>
@@ -207,7 +209,7 @@ kbd{font:600 16px Onest,sans-serif;background:var(--ink);color:#fff;border-radiu
 <dialog id="dO"><form method="dialog"><h2>Настройки</h2>
   <label><span>Плавный переход: <span id="oXo"></span></span><input type="range" id="oX" min="0" max="8" step="0.5"></label>
   <label><span>Кнопка «Тише» оставляет громкость: <span id="oDo"></span></span><input type="range" id="oD" min="0" max="60" step="5"></label>
-  <dl class="keys"><dt><kbd>1 – 9</kbd></dt><dd>треки первого раздела</dd><dt><kbd>Q – P</kbd></dt><dd>треки второго раздела</dd><dt><kbd>A – L</kbd></dt><dd>треки третьего раздела</dd><dt><kbd>Z – M</kbd></dt><dd>треки четвёртого раздела</dd><dt><kbd>1 – 9, Q – P</kbd></dt><dd>песни во вкладке игры</dd><dt><kbd>Пробел</kbd></dt><dd>пауза и продолжение; в игре выключает музыку и включает оригинал</dd><dt><kbd>0</kbd></dt><dd>тише, пока говорит ведущий</dd><dt><kbd>Esc</kbd></dt><dd>плавно остановить всё</dd><dt><kbd>↑ ↓</kbd></dt><dd>общая громкость</dd></dl>
+  <dl class="keys"><dt><kbd>1 – 9</kbd></dt><dd>треки первого раздела</dd><dt><kbd>Q – P</kbd></dt><dd>треки второго раздела</dd><dt><kbd>A – L</kbd></dt><dd>треки третьего раздела</dd><dt><kbd>Z – M</kbd></dt><dd>треки четвёртого раздела</dd><dt><kbd>1 – 9, Q – P</kbd></dt><dd>песни во вкладке игры</dd><dt><kbd>Пробел</kbd></dt><dd>пауза и продолжение; в игре выключает музыку и включает проверку</dd><dt><kbd>0</kbd></dt><dd>тише, пока говорит ведущий</dd><dt><kbd>Esc</kbd></dt><dd>плавно остановить всё</dd><dt><kbd>↑ ↓</kbd></dt><dd>общая громкость</dd></dl>
   <p class="hint" id="oM"></p>
   <div class="end"><span class="sp"></span><button class="pill pri">Готово</button></div></form></dialog>
 
@@ -232,8 +234,10 @@ const ROWS=['123456789','QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
 /* ---------- вид ---------- */
 $('stage').innerHTML=SCENE;
 let S={secs:[{id:'bg',name:'Фон',after:'next',vol:60},{id:'aw',name:'Награждение',after:'loop',vol:85},{id:'dn',name:'Танцы',after:'stop',vol:100}],
-  tracks:[],vol:90,xf:2,duck:20,text:'',img:null,mode:'one',go:5,gl:70,ga:0,gm:'cut',gx:'Продолжай!'};
+  tracks:[],vol:90,xf:2,duck:20,text:'',img:null,mode:'one',go:11,gl:50,ga:0,gm:'cut',gx:'Продолжай!'};
 const GAME={name:'Продолжи песню',after:'game',vol:100}, isG=t=>sec(t.sec)?.after=='game';
+/* K: где кончается проверка. gLen: сколько она звучит */
+const K=t=>t.chk>Z(t)?t.chk:Math.min(t.dur,Z(t)+10), gLen=t=>S.go>10?Math.max(1,K(t)-Z(t)):S.go, gVal=(k,v,u)=>k=='go'&&v>10?'вся часть':v+u;
 let view='all', db=null, mem=new Map(), urls=new Map();
 const rq=r=>new Promise((y,n)=>{r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});
 const openDb=()=>new Promise((y,n)=>{const r=indexedDB.open('dj-pult',1);r.onupgradeneeded=()=>{r.result.createObjectStore('files');r.result.createObjectStore('kv')};r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error);r.onblocked=()=>n(r.error)});
@@ -257,19 +261,35 @@ const plain=()=>S.secs.filter(s=>s.after!='game');
 const keyOf=(s,ti)=>(s.after=='game'?view==s.id&&ROWS.join('')[ti]:ROWS[plain().indexOf(s)]?.[ti])||'';
 const byKey=k=>{const g=sec(view);if(g?.after=='game')return inSec(g.id)[ROWS.join('').indexOf(k)];const i=ROWS.findIndex(x=>x.includes(k)),s=plain()[i];return s&&inSec(s.id)[ROWS[i].indexOf(k)]};
 const lvl=(k,id,v,name,pre)=>`<label class="lv" title="Громкость: ${esc(name)}">${pre}<input type="range" min="0" max="100" value="${v}" style="--v:${v}%" data-${k}="${id}" aria-label="Громкость: ${esc(name)}"><output>${v}%</output></label>`;
-const gs=(k,n,a,b,st,u)=>`<label class="lv">${n}<input type="range" min="${a}" max="${b}" step="${st}" value="${S[k]}" style="--v:${(S[k]-a)/(b-a)*100}%" data-gs="${k}" data-u="${u}"><output>${S[k]}${u}</output></label>`;
+const gs=(k,n,a,b,st,u)=>`<label class="lv">${n}<input type="range" min="${a}" max="${b}" step="${st}" value="${S[k]}" style="--v:${(S[k]-a)/(b-a)*100}%" data-gs="${k}" data-u="${u}"><output>${gVal(k,S[k],u)}</output></label>`;
+/* ---------- готовые песни игры: songs/game/*.dat зашифрованы, код вводится один раз на компьютере ---------- */
+/* id, название, начало, остановка, конец проверки, длина, сдвиг от начала песни */
+const GS=[["peshta","Пешта",3,23,39,44.04,8],["chupa","Чупа-чупс",3,19,36,41.04,25],["dosym","Досым бар менің Ақтауда",3,22,40,45.04,25],["jiguli","Кўк жигули",3,23,45,50.05,42],["qizil","Қизил кўйлак",3,19,41,46.03,64],["janze","Жанзе",3,18,32,37.04,55],["joq","Joq demeymen",3,24,44,49.03,20],["cosita","Dame Tu Cosita",0,11,25,30.04,0],["ksks","Кс кс чк чк",3,22,43,48.04,12],["dver","Открываю дверь без ключа",3,21,41,46.03,17],["americano","We No Speak Americano",2,18,35,40.05,0],["simarik","Şımarık",3,21,41,46.03,22],["gangnam","Gangnam Style",3,24,44,49.03,45],["bazovy","Базовый минимум",3,20,42,47.05,18],["wiggle","Wiggle",3,20,33,38.03,27],["adolar","Адолар этма",3,18,40,45.04,5],["guncha","Ғунча",3,19,38,43.05,50],["mast","Маст айладинг",3,20,37,42.03,52],["yoring","Ёринг бўлай",3,22,41,46.03,17],["korolmas","Кўролмаслар кўриб куйсин",3,22,46,51.04,27],["stop","Девочка, стоп",3,20,43,48.04,52]];
+let gLoad='';const left=()=>GS.filter(x=>!(S.gsd||[]).includes(x[0]));
+const code=v=>{try{if(v!=null)localStorage.setItem('dj-game-code',v);return localStorage.getItem('dj-game-code')||''}catch{return v||''}};
+const gBox=()=>gLoad?`<div class="gcode"><span>${gLoad}</span></div>`:left().length?`<form class="gcode" id="gc"><span>Готовых песен: ${left().length}. Введите код, и они загрузятся.</span><input type="text" id="gcI" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Код"><button class="pill">Загрузить</button></form>`:'';
+async function getSongs(c){if(gLoad)return;const todo=left(),n=todo.length;let i=0,k;if(!n)return;
+  try{const te=new TextEncoder(),raw=await crypto.subtle.importKey('raw',te.encode(c),'PBKDF2',false,['deriveKey']);k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:te.encode('dj-pult-game-2027'),iterations:600000},raw,{name:'AES-GCM',length:256},false,['decrypt'])}catch{return toast('Этот браузер не может открыть песни. Откройте сайт в новом Chrome или Edge.')}
+  let temp=false;try{for(const[id,name,a,b,chk,dur,off]of todo){gLoad=`Загружаю песни: ${i} из ${n}`;render();
+    let q;for(let j=0;j<3&&!q;j++)try{const f=await fetch('songs/game/'+id+'.dat');if(!f.ok)throw 0;q=await f.arrayBuffer()}catch{await new Promise(y=>setTimeout(y,900))}
+    if(!q){toast('Песни загрузились не все. Проверьте интернет и обновите страницу.',0,0,9000);break}
+    let d;try{d=await crypto.subtle.decrypt({name:'AES-GCM',iv:q.slice(0,12)},k,q.slice(12))}catch{code('');toast('Код неверный. Проверьте буквы и цифры.');break}
+    if(!i)code(c);const fid='g-'+id,fl=new Blob([d],{type:'audio/mpeg'});try{await putFile(fid,fl)}catch{mem.set(fid,fl);temp=true}
+    S.tracks.push({id:uid(),fid,name,kind:'audio',sec:toGame().id,dur,start:a,end:b,chk,off,thumb:'',vol:100});(S.gsd=S.gsd||[]).push(id);i++;save()}}
+  finally{gLoad='';flush();render()}
+  if(i==n)toast(temp?'Песни загружены, но браузер не смог их сохранить: после закрытия страницы они загрузятся снова.':`Готово: ${pl(n,'песня','песни','песен')} в игре`,0,0,5000);try{navigator.storage?.persist?.()}catch{}}
 function dress(){for(const t of S.tracks)if(!(t.w>=0&&t.w<12)){const n=Array(12).fill(0);for(const x of S.tracks)if(x.w>=0)n[x.w]+=x.sec==t.sec?50:1;const m=Math.min(...n);t.w=n.indexOf(m);save()}}
 const tile=(t,k)=>`<div class="tile${t.thumb?' v':''}" style="--c:${COL[t.w][0]};--f:${COL[t.w][1]}" data-t="${t.id}" draggable="true">${t.thumb?`<img src="${t.thumb}" alt="">`:''}<button class="hit"><span class="k">${k}<span class="eq"><i></i><i></i><i></i><i></i></span><span class="mc">${ic('mic')}</span></span><span class="n">${esc(t.name)}</span></button>
 <button class="ct" aria-label="Вырезать часть: ${esc(t.name)}" title="Вырезать часть">${ic('cut')}</button><button class="ed" aria-label="Изменить: ${esc(t.name)}" title="Изменить">${ic('more')}</button>${lvl('tv',t.id,t.vol??100,t.name,fmt(Z(t)-A(t)))}<span class="bar"></span></div>`;
 function render(){
   if(view!='all'&&!sec(view))view='all';dress();
   $('nav').innerHTML=`<button data-v="all" aria-current="${view=='all'}">Все</button>`+S.secs.filter(s=>s.after=='game').map(s=>`<button class="gt" data-v="${s.id}" aria-current="${view==s.id}">${ic('mic')}${esc(s.name)}<small>${inSec(s.id).length||''}</small></button>`).join('')+S.secs.filter(s=>s.after!='game').map(s=>`<button data-v="${s.id}" aria-current="${view==s.id}">${esc(s.name)}<small>${inSec(s.id).length||''}</small></button>`).join('')+`<button class="new" data-v="+" aria-label="Новый раздел" title="Новый раздел">${ic('plus')}</button>`;
-  const q=$('q').value.trim().toLowerCase(), AF={stop:'играет один раз',next:'играет по очереди',loop:'повторяется',game:'музыка остановится на вашей отметке'};
+  const q=$('q').value.trim().toLowerCase(), AF={stop:'играет один раз',next:'играет по очереди',loop:'повторяется',game:'музыка стоп, участник поёт, потом тихая проверка'};
   $('list').innerHTML=S.secs.map((s,si)=>{if(view!='all'&&view!=s.id||view=='all'&&!q&&s.after=='game')return'';
     const all=inSec(s.id), body=all.map((t,ti)=>q&&!t.name.toLowerCase().includes(q)?'':tile(t,keyOf(s,ti))).join('');
     if(q&&!body)return'';
-    return `<section class="sec" data-s="${s.id}"><header><h3>${esc(s.name)}</h3><span>${AF[s.after]}</span>${lvl('sv',s.id,s.vol??100,'раздел '+s.name,ic('vol'))}<button class="sq" data-e aria-label="Настроить раздел ${esc(s.name)}" title="Настроить раздел">${ic('more')}</button></header>${s.after=='game'?`<div class="gset">${gs('gl','Громкость продолжения',10,100,5,'%')}${gs('go','Продолжение звучит',2,10,1,' с')}</div>`:''}
-<div class="tiles${view=='all'?'':' big'}">${body}<button class="add" data-add>${ic('plus')}<span>${all.length?'Добавить':'Добавить музыку или видео'}</span></button></div></section>`}).join('')||(q?'<p class="none">Ничего не найдено.</p>':'');
+    return `<section class="sec" data-s="${s.id}"><header><h3>${esc(s.name)}</h3><span>${AF[s.after]}</span>${lvl('sv',s.id,s.vol??100,'раздел '+s.name,ic('vol'))}<button class="sq" data-e aria-label="Настроить раздел ${esc(s.name)}" title="Настроить раздел">${ic('more')}</button></header>${s.after=='game'?`<div class="gset">${gs('gl','Громкость проверки',10,100,5,'%')}${gs('go','Проверка звучит',2,11,1,' с')}</div>${gBox()}`:''}
+<div class="tiles${view=='all'||all.length>8?'':' big'}">${body}<button class="add" data-add>${ic('plus')}<span>${all.length?'Добавить':'Добавить музыку или видео'}</span></button></div></section>`}).join('')||(q?'<p class="none">Ничего не найдено.</p>':'');
   mark();drawIdle();
 }
 function garland(){$('garland').innerHTML=strand(innerWidth)}
@@ -278,7 +298,7 @@ const glow=on=>bulbs().forEach((b,i)=>b.setAttribute('fill',!on||(i+phase)%2?b.d
 setInterval(()=>{const on=live().some(d=>!d.paused);if(on||lit){phase++;glow(on)}lit=on},520);
 function mark(){const l=live();document.querySelectorAll('.tile').forEach(e=>{const d=deckOf(e.dataset.t);e.classList.toggle('on',!!d);e.classList.toggle('paused',!!d&&d.paused);e.classList.toggle('sing',!!d&&G?.d==d&&G.ph=='sing');if(!d)e.querySelector('.bar').style.transform=''});
   const t=cur?.t,more=l.filter(d=>d!=cur).map(d=>d.t.name);$('nowN').textContent=t?t.name:'Ничего не играет';$('nowS').textContent=t?(more.length?'Вместе с: '+more.join(', '):sec(t.sec)?.name||''):'Нажмите на квадрат';$('nowS').title=more.join(', ');
-  $('bar').classList.toggle('live',!!t);$('bar').classList.toggle('sing',G?.ph=='sing');$('gb').hidden=!G;$('duck').hidden=!!G;if(G){$('gb').innerHTML=G.ph=='play'?ic('mic')+'Выключить сейчас':G.ph=='sing'?ic('play')+'Включить оригинал':'Оригинал затихает';$('gb').disabled=G.ph=='orig'}$('pp').disabled=$('stop').disabled=!t;$('seek').disabled=!t||!!G&&G.ph!='play';
+  $('bar').classList.toggle('live',!!t);$('bar').classList.toggle('sing',G?.ph=='sing');$('gb').hidden=!G;$('duck').hidden=!!G;if(G){$('gb').innerHTML=G.ph=='play'?ic('mic')+'Выключить сейчас':G.ph=='sing'?ic('play')+'Включить проверку':'Закончить проверку'}$('pp').disabled=$('stop').disabled=!t;$('seek').disabled=!t||!!G&&G.ph!='play';
   const p=l.some(d=>!d.paused);$('ppI').setAttribute('href',p?'#i-pause':'#i-play');$('pp').setAttribute('aria-label',p?'Пауза':'Играть')}
 
 /* ---------- звук ---------- */
@@ -317,10 +337,11 @@ function stop(){seq++;[...decks].forEach(d=>d.to&&fadeOut(d,S.xf));cur=null;mark
 function setMode(m){S.mode=m;for(const b of document.querySelectorAll('#mode button'))b.setAttribute('aria-pressed',b.dataset.m==m);$('modeT').textContent=m=='mix'?'Можно включить несколько треков сразу':'Новый трек остановит остальные';save()}
 /* ---------- игра «Продолжи песню»: играет → тишина, участник поёт → оригинал затихает ---------- */
 function gStop(auto){const d=G.d;G.c=auto?Z(d.t):d.el.currentTime;G.ph='sing';G.at=d.at=performance.now();d.paused=true;d.el.pause();mark();drawIdle()}
-function gOrig(){const d=G.d,n=performance.now(),D=d.el.duration||d.t.dur;const p=Math.min(S.gm=='sync'?G.c+(n-G.at)/1000:G.c,Math.max(0,D-S.go));G.ph='orig';d.at=n;d.ff=S.go;d.ft=0;d.g=1;d.paused=false;d.el.currentTime=p;level(d);d.el.play().catch(()=>{});mark();drawIdle()}
-const gNext=()=>{if(G.ph=='play')gStop();else if(G.ph=='sing')gOrig()};
-function gTick(){const d=G.d,n=performance.now();let s;if(G.ph=='play')s='Выключится через '+fmt(Z(d.t)-d.el.currentTime);else if(G.ph=='sing'){const x=(n-G.at)/1000;s='Участник поёт: '+Math.floor(x)+' с';if(S.ga&&x>=S.ga)return gOrig()}else s='Продолжение, громкость '+S.gl+'%';if($('nowS').textContent!=s)$('nowS').textContent=s;gPaint()}
-function gPaint(){const x=G?.ph=='sing'?(performance.now()-G.at)/1000:0,txt=G?(G.ph=='sing'?S.gx.trim()||'Продолжай!':G.d.t.name):'',num=G?.ph=='sing'?String(S.ga?Math.max(1,Math.ceil(S.ga-x)):Math.floor(x)):'',L=Math.max(...txt.split(/\s+/).map(w=>w.length),txt.length/2,1);
+function gOrig(){const d=G.d,n=performance.now(),D=d.el.duration||d.t.dur;const p=Math.min(S.gm=='sync'?G.c+(n-G.at)/1000:G.c,Math.max(0,D-gLen(d.t)));G.ph='orig';d.at=n;d.ff=gLen(d.t);d.ft=0;d.g=1;d.paused=false;d.el.currentTime=p;level(d);d.el.play().catch(()=>{});mark();drawIdle()}
+const gNext=()=>{if(G.ph=='play')gStop();else if(G.ph=='sing')gOrig();else drop(G.d,.8)};
+const gAuto=t=>S.ga<0?Math.max(1,K(t)-Z(t)):S.ga;
+function gTick(){const d=G.d,n=performance.now();let s;if(G.ph=='play')s='Выключится через '+fmt(Z(d.t)-d.el.currentTime);else if(G.ph=='sing'){const x=(n-G.at)/1000;s='Участник поёт: '+Math.floor(x)+' с';if(S.ga&&x>=gAuto(d.t))return gOrig()}else s='Проверка, затихнет через '+Math.ceil(d.ff-d.ft)+' с';if($('nowS').textContent!=s)$('nowS').textContent=s;gPaint()}
+function gPaint(){const x=G?.ph=='sing'?(performance.now()-G.at)/1000:0,txt=G?(G.ph=='sing'?S.gx.trim()||'Продолжай!':G.d.t.name):'',num=G?.ph=='sing'?String(S.ga?Math.max(1,Math.ceil(gAuto(G.d.t)-x)):Math.floor(x)):'',L=Math.max(...txt.split(/\s+/).map(w=>w.length),txt.length/2,1);
   for(const c of[$('stage'),alive()&&pw.document.getElementById('s')])if(c){c.classList.toggle('g',!!G);c.classList.toggle('sing',G?.ph=='sing');if(!G)continue;const m=c.querySelector('.gm'),[,b,q]=m.children;if(b.textContent!=txt)b.textContent=txt;if(q.textContent!=num)q.textContent=num;m.style.setProperty('--gs',Math.min(14,86/(L*.74))+'cqw');m.style.setProperty('--fd',G.d.ff?Math.max(.04,1-G.d.ft/G.d.ff):1)}}
 
 /* ---------- волна звука и поиск яркого момента ---------- */
@@ -333,7 +354,7 @@ async function peaksOf(t){if(pks.has(t.fid))return pks.get(t.fid);let p=db&&awai
 function bright(p,D,game){const w=60,n=p.length;if(n<w*2)return game?[0,Math.max(1,D*.6)]:[0,D];const sum=[0];for(const x of p)sum.push(sum.at(-1)+x*x);
   const a=Math.floor(n*.08),b=Math.max(a+1,Math.min(n-w,Math.floor(n*.85)));let m=0;for(let i=a;i<b;i++)m=Math.max(m,sum[i+w]-sum[i]);let i=a;while(sum[i+w]-sum[i]<m*.95)i++;
   if(game){const c=clamp(i/10+5,Math.min(3,D*.5),Math.max(D*.6,D-6));return[Math.max(0,c-15),c]}const s=Math.max(0,i/10-1);return[s,Math.min(D,s+30)]}
-async function autoCut(t){let r;try{r=bright(await peaksOf(t),t.dur,true)}catch{r=[0,Math.min(20,t.dur*.6)]}[t.start,t.end]=r;save();render()}
+async function autoCut(t){let r;try{r=bright(await peaksOf(t),t.dur,true)}catch{r=[0,Math.min(20,t.dur*.6)]}[t.start,t.end]=r;t.chk=Math.min(t.dur,t.end+15);save();render()}
 const toGame=()=>{let g=S.secs.find(s=>s.after=='game');if(!g)S.secs.push(g={id:uid(),...GAME});return g};
 function setDuck(v){duckOn=v;$('duck').setAttribute('aria-pressed',v)}
 let last=performance.now(),idle=false;
@@ -427,25 +448,25 @@ function remove(ts,back){const old=S.tracks.slice(),osec=S.secs.slice();S.tracks
 let E=null;
 const fm1=x=>{const n=Math.max(0,Math.round((x||0)*10)),q=n%600;return (n/600|0)+':'+String(q/10|0).padStart(2,'0')+(q%10?','+q%10:'')};
 const eG=()=>sec($('eS').value)?.after=='game';
-async function dlgT(id){const t=trk(id);if(!t)return;E={t,a:A(t),b:Z(t),stop:0,p:null};$('eN').value=t.name;$('eS').innerHTML=S.secs.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');$('eS').value=t.sec;$('eV').value=t.vol??100;vv($('eV'));$('eC').innerHTML=COL.map((w,i)=>`<label><input type="radio" name="wr" value="${i}" aria-label="${CN[i]}"${i==t.w?' checked':''}><i style="background:${w[0]}"></i></label>`).join('');$('eW').hidden=!cur;
+async function dlgT(id){const t=trk(id);if(!t)return;E={t,a:A(t),b:Z(t),k:K(t),o:t.off||0,stop:0,p:null};$('eN').value=t.name;$('eS').innerHTML=S.secs.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');$('eS').value=t.sec;$('eV').value=t.vol??100;vv($('eV'));$('eC').innerHTML=COL.map((w,i)=>`<label><input type="radio" name="wr" value="${i}" aria-label="${CN[i]}"${i==t.w?' checked':''}><i style="background:${w[0]}"></i></label>`).join('');$('eW').hidden=!cur;
   const me=E,el=document.createElement(t.kind);E.el=el;el.playsInline=true;$('edM').replaceChildren(el);el.onpause=el.onplay=edBtn;el.onseeked=edPos;$('wL').hidden=false;$('wL').textContent='Рисую звук…';edMode();edBtn();$('dT').showModal();$('dT').scrollTop=0;edDraw();
   const loop=()=>{if(E!=me)return;if(!el.paused){edPos();if(el.currentTime>=E.stop)el.pause()}requestAnimationFrame(loop)};loop();
   try{el.src=await urlOf(t.fid);el.currentTime=me.a}catch{return toast('Файл этого трека не найден')}
   try{const p=await peaksOf(t);if(E!=me)return;E.p=p;$('wL').hidden=true;edDraw()}catch{if(E==me)$('wL').textContent='Волну показать не получилось, но вырезать можно'}}
-function edMode(){const g=eG();$('eBl').textContent=g?'Музыка остановится, мин:сек':'Конец, мин:сек';$('eBh').textContent=g?'Остановить здесь':'Конец здесь';$('eTail').textContent=g?'Проверить остановку':'Проверить конец';$('eGame').hidden=g}
+function edMode(){const g=eG();$('eBl').textContent=g?'Музыка остановится, мин:сек':'Конец, мин:сек';$('eBh').textContent=g?'Остановить здесь':'Конец здесь';$('eTail').textContent=g?'Проверить остановку':'Проверить конец';$('eGame').hidden=g;$('eKf').hidden=!g;edDraw()}
 const edBtn=()=>{const p=E&&!E.el.paused;$('ePlay').innerHTML=ic(p?'pause':'play')+(p?'Пауза':'Прослушать')};
-const edPos=()=>{if(!E)return;const c=E.el.currentTime;$('wP').style.left=c/E.t.dur*100+'%';$('eT').textContent=fm1(c)+' из '+fmt(E.t.dur)};
-function edDraw(){const D=E.t.dur;$('eA').value=fm1(E.a);$('eB').value=fm1(E.b);for(const[i,v]of[['wA',E.a],['wB',E.b]]){$(i).style.left=v/D*100+'%';$(i).setAttribute('aria-valuenow',Math.round(v));$(i).setAttribute('aria-valuemax',Math.round(D));$(i).setAttribute('aria-valuetext',fm1(v))}edPos();
+const edPos=()=>{if(!E)return;const c=E.el.currentTime;$('wP').style.left=c/E.t.dur*100+'%';$('eT').textContent=fm1(c+E.o)+' из '+fmt(E.t.dur+E.o)};
+function edDraw(){const D=E.t.dur;E.k=clamp(E.k,Math.min(D,E.b+1),D);$('eA').value=fm1(E.a+E.o);$('eB').value=fm1(E.b+E.o);$('eK').value=fm1(E.k+E.o);const g=eG();for(const[i,v]of[['wA',E.a],['wB',E.b]]){$(i).style.left=v/D*100+'%';$(i).setAttribute('aria-valuenow',Math.round(v));$(i).setAttribute('aria-valuemax',Math.round(D));$(i).setAttribute('aria-valuetext',fm1(v+E.o))}edPos();
   const c=$('wv').querySelector('canvas'),r=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;c.width=W*r;c.height=H*r;const x=c.getContext('2d');x.scale(r,r);const p=E.p,n=Math.floor(W/4);
-  for(let i=0;i<n;i++){let v=6;if(p){const a=Math.floor(i/n*p.length),b=Math.max(a+1,Math.floor((i+1)/n*p.length));let m=0;for(let k=a;k<b;k++)m=Math.max(m,p[k]||0);v=Math.max(3,m/255*(H-14))}const s=(i+.5)/n*D;x.fillStyle=s>=E.a&&s<=E.b?'#07301f':'#b9cac1';x.fillRect(i*4,(H-v)/2,3,v)}}
+  for(let i=0;i<n;i++){let v=6;if(p){const a=Math.floor(i/n*p.length),b=Math.max(a+1,Math.floor((i+1)/n*p.length));let m=0;for(let k=a;k<b;k++)m=Math.max(m,p[k]||0);v=Math.max(3,m/255*(H-14))}const s=(i+.5)/n*D;x.fillStyle=s>=E.a&&s<=E.b?'#07301f':g&&s>E.b&&s<=E.k?'#e89a00':'#c9d6cf';x.fillRect(i*4,(H-v)/2,3,v)}}
 function edSet(a,b){const D=E.t.dur;if(isNaN(a)||isNaN(b))toast('Время пишется так: 1:25,5');else if(clamp(b,0,D)-clamp(a,0,D)<.5)toast('Конец должен быть позже начала');else{E.a=clamp(a,0,D);E.b=clamp(b,0,D)}edDraw()}
 /* в игре можно слушать дальше отметки, чтобы поставить новую */
 const edPlay=(from,to)=>{const e=E.el;E.stop=to;e.currentTime=from;e.volume=.8;e.play().catch(()=>{})};
 $('ePlay').onclick=()=>{const e=E.el,c=e.currentTime;if(!e.paused)return e.pause();edPlay(eG()?(c>=E.t.dur-.3?E.a:c):c<E.a||c>=E.b-.2?E.a:c,eG()?E.t.dur:E.b)};
 $('eTail').onclick=()=>edPlay(Math.max(E.a,E.b-3),E.b);
-$('eA').onchange=e=>edSet(parse(e.target.value),E.b);$('eB').onchange=e=>edSet(E.a,parse(e.target.value));
+$('eA').onchange=e=>edSet(parse(e.target.value)-E.o,E.b);$('eB').onchange=e=>edSet(E.a,parse(e.target.value)-E.o);$('eK').onchange=e=>{const v=parse(e.target.value)-E.o;if(isNaN(v))toast('Время пишется так: 1:25,5');else E.k=v;edDraw()};
 $('eAh').onclick=()=>edSet(E.el.currentTime,E.b);$('eBh').onclick=()=>edSet(E.a,E.el.currentTime);
-document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const[k,g]=b.dataset.n,d=g=='+'?.1:-.1;k=='a'?edSet(E.a+d,E.b):edSet(E.a,E.b+d)});
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const[k,g]=b.dataset.n,d=g=='+'?.1:-.1;if(k=='k'){E.k+=d;edDraw()}else k=='a'?edSet(E.a+d,E.b):edSet(E.a,E.b+d)});
 $('eHot').onclick=async()=>{const me=E;try{const p=await peaksOf(E.t);if(E==me)edSet(...bright(p,E.t.dur,eG()))}catch{toast('Не получилось разобрать звук этого файла')}};
 $('eS').onchange=()=>{edMode();if(eG()&&E.b>E.t.dur-.4)$('eHot').click()};
 {const w=$('wv');let h=null;const at=e=>{const r=w.getBoundingClientRect();return clamp((e.clientX-r.left)/r.width,0,1)*E.t.dur};
@@ -453,7 +474,7 @@ $('eS').onchange=()=>{edMode();if(eG()&&E.b>E.t.dur-.4)$('eHot').click()};
  w.onpointerdown=e=>{h=e.target.id=='wA'||e.target.id=='wB'?e.target.id:'p';w.setPointerCapture(e.pointerId);if(h=='p')mv(at(e))};w.onpointermove=e=>{if(h)mv(at(e))};w.onpointerup=w.onpointercancel=()=>{h=null};
  for(const i of['wA','wB'])$(i).onkeydown=e=>{const d={ArrowLeft:-.1,ArrowRight:.1,PageDown:-1,PageUp:1}[e.key];if(!d)return;e.preventDefault();i=='wA'?edSet(E.a+d,E.b):edSet(E.a,E.b+d)}}
 $('eGame').onclick=()=>{const o=edOut(),g=toGame();S.tracks.push({...E.t,name:o.name,vol:o.vol,start:o.end?o.start:0,end:o.end,sec:g.id,w:-1,id:uid()});const n=S.tracks.at(-1);save();render();$('dT').close();toast(`Добавлено в «${g.name}»`,'Открыть',()=>dlgT(n.id),6000);if(!n.end)autoCut(n)};
-const edOut=()=>({name:$('eN').value.trim()||E.t.name,sec:$('eS').value,vol:+$('eV').value,w:+(document.querySelector('[name=wr]:checked')?.value??E.t.w),start:E.a>.4?E.a:0,end:E.b<E.t.dur-.4?E.b:0});
+const edOut=()=>({name:$('eN').value.trim()||E.t.name,sec:$('eS').value,vol:+$('eV').value,w:+(document.querySelector('[name=wr]:checked')?.value??E.t.w),start:E.a>.4?E.a:0,end:E.b<E.t.dur-.4?E.b:0,chk:E.k});
 $('ePart').onclick=()=>{const o=edOut(),n=S.tracks.filter(x=>x.fid==E.t.fid).length+1,i=S.tracks.indexOf(E.t);S.tracks.splice(i+1,0,{...E.t,...o,w:-1,id:uid(),name:o.name.replace(/, часть \d+$/,'').slice(0,68)+', часть '+n});save();render();$('dT').close();toast('Новая кнопка добавлена, исходный трек не изменился')};
 $('eDel').onclick=()=>{const t=E.t;$('dT').close();remove([t])};
 $('dT').querySelector('form').onsubmit=()=>{const o=edOut(),mv=o.sec!=E.t.sec;Object.assign(E.t,o);if(mv){S.tracks=S.tracks.filter(x=>x!=E.t).concat(E.t)}save();render()};
@@ -476,9 +497,10 @@ document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v=='+')return dlgS();view=b.dataset.v;$('q').value='';render();$('main').scrollTop=0};
 $('list').onclick=e=>{if(e.target.closest('.lv'))return;const s=e.target.closest('.sec')?.dataset.s,t=e.target.closest('.tile')?.dataset.t;if(e.target.closest('[data-add]'))pick(s);else if(e.target.closest('[data-e]'))dlgS(s);else if(e.target.closest('.ed,.ct'))dlgT(t);else if(t)hit(t)};
 $('list').oncontextmenu=e=>{const t=e.target.closest('.tile');if(t){e.preventDefault();dlgT(t.dataset.t)}};
-$('list').addEventListener('input',e=>{const i=e.target,v=+i.value;if(i.dataset.gs){S[i.dataset.gs]=v;vv(i);i.nextElementSibling.textContent=v+i.dataset.u;decks.forEach(level);return save()}const o=i.dataset.tv?trk(i.dataset.tv):i.dataset.sv&&sec(i.dataset.sv);if(!o)return;o.vol=v;i.style.setProperty('--v',v+'%');i.nextElementSibling.textContent=v+'%';decks.forEach(level);save()});
+$('list').addEventListener('input',e=>{const i=e.target,v=+i.value;if(i.dataset.gs){S[i.dataset.gs]=v;vv(i);i.nextElementSibling.textContent=gVal(i.dataset.gs,v,i.dataset.u);decks.forEach(level);return save()}const o=i.dataset.tv?trk(i.dataset.tv):i.dataset.sv&&sec(i.dataset.sv);if(!o)return;o.vol=v;i.style.setProperty('--v',v+'%');i.nextElementSibling.textContent=v+'%';decks.forEach(level);save()});
 $('list').addEventListener('pointerdown',e=>{const t=e.target.closest('.lv')&&e.target.closest('.tile');if(t){t.draggable=false;addEventListener('pointerup',()=>{t.draggable=true;e.target.blur?.()},{once:true})}});
 $('mode').onclick=e=>{const m=e.target.dataset.m;if(m&&m!=S.mode)setMode(m)};
+$('list').addEventListener('submit',e=>{e.preventDefault();const v=$('gcI').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(v)getSongs(v)});
 $('q').oninput=render;$('pp').onclick=pause;$('stop').onclick=stop;$('gb').onclick=()=>G&&gNext();$('duck').onclick=()=>setDuck(!duckOn);
 $('seek').oninput=e=>{seeking=true;e.target.style.setProperty('--v',e.target.value/10+'%');if(cur)$('tA').textContent=fmt(e.target.value/1000*(Z(cur.t)-A(cur.t)))};
 $('seek').onchange=e=>{seeking=false;if(cur){cur.done=false;cur.el.currentTime=A(cur.t)+e.target.value/1000*(Z(cur.t)-A(cur.t));if(cur.pv)cur.pv.currentTime=cur.el.currentTime}};
@@ -518,8 +540,9 @@ addEventListener('beforeunload',e=>{if(sv)flush();if(cur)e.preventDefault()});ad
 if(location.protocol=='https:')navigator.serviceWorker?.register('sw.js').catch(()=>{});
 (async()=>{render();setVol(S.vol);clearTimeout(sv);sv=0;
   try{db=await openDb();const o=await rq(db.transaction('kv').objectStore('kv').get('state'));if(o)S={...S,...o}}catch{toast('Браузер не даёт хранить файлы. Пульт работает, но после закрытия всё придётся добавить снова.',0,0,12000)}
-  if(!S.gv){S.gv=1;if(!S.secs.some(s=>s.after=='game'))S.secs.push({id:uid(),...GAME});save()}
-  await loadImg();setVol(S.vol);setMode(S.mode);pjUi();render()})();
+  if((S.gv||0)<2){S.gv=2;if(S.gl==70)S.gl=50;if(S.go==5)S.go=11;if(!S.secs.some(s=>s.after=='game'))S.secs.push({id:uid(),...GAME});save()}
+  if(db)try{const ks=new Set(await rq(db.transaction('files').objectStore('files').getAllKeys())),lost=S.tracks.filter(t=>t.fid.startsWith('g-')&&!ks.has(t.fid));if(lost.length){S.tracks=S.tracks.filter(t=>!lost.includes(t));S.gsd=(S.gsd||[]).filter(x=>!lost.some(t=>t.fid=='g-'+x));save()}}catch{}
+  await loadImg();setVol(S.vol);setMode(S.mode);pjUi();const hk=/^#([a-z0-9]{8,30})$/.exec(location.hash)?.[1];if(hk){history.replaceState(null,'',location.pathname);const g=S.secs.find(s=>s.after=='game');if(g)view=g.id}render();const c=hk||code();if(c&&left().length)getSongs(c)})();
 }
 </script>
 </body>
