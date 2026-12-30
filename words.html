@@ -249,7 +249,7 @@ $('bAdd').onclick=()=>{if(S.words.length>=MAX)return tell(`Ең көбі ${MAX} 
 $('time').onchange=e=>{S.time=+e.target.value;save()};$('snd').onchange=e=>{S.snd=e.target.checked;save()};
 $('bMix').onclick=()=>{shuffle(S.order);wall();tell('Қораптар араласты.')};$('bReset').onclick=()=>{const o=[S.order,S.used,S.ok];reorder();wall();tell('Барлық қорап қайта жабылды.',()=>{[S.order,S.used,S.ok]=o;wall()})};
 $('bSet').onclick=()=>{$('time').value=S.time;$('snd').checked=S.snd;list();$('set').showModal()};$('bClose').onclick=()=>$('set').close();$('set').addEventListener('close',()=>{$('msg').hidden=true;fit()});
-$('bFull').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch?.(()=>{})}catch{}};if(!document.fullscreenEnabled)$('bFull').hidden=true;
+window.saverBusy=()=>!!R&&(R.st==='go'||R.st==='wait');
 addEventListener('resize',()=>{if(R)size();else fit()});
 try{new ResizeObserver(()=>{if(R)size()}).observe($('board'))}catch{}
 if(location.protocol==='https:')navigator.serviceWorker?.register('sw.js').catch(()=>{});
@@ -273,5 +273,6 @@ let pv=0;function snowing(t){const dt=Math.min((t-pv)/16.7,3)||1;pv=t;drawConfet
 wall();document.fonts?.ready.then(()=>{if(R)size();else fit()});
 }
 </script>
+<script src="ekran.js"></script>
 </body>
 </html>

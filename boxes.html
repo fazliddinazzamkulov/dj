@@ -379,8 +379,7 @@ $('bReset').onclick=()=>{const u=S.used,o=S.order;reset();say('Барлық қо
 $('bSet').onclick=()=>{list();$('set').showModal()};
 $('bClose').onclick=()=>$('set').close();
 $('set').addEventListener('close',()=>{$('msg').hidden=true;fit()});
-$('bFull').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch?.(()=>{})}catch{}};
-if(!document.fullscreenEnabled)$('bFull').hidden=true;
+window.saverBusy=()=>!!(cur&&!cur.paused)||!!loading;
 
 $('wall').addEventListener('click',e=>{const b=e.target.closest('.box');if(b)openBox(+b.dataset.k,b)});
 $('bPlay').onclick=$('miniP').onclick=toggle;$('miniT').onclick=reopen;$('bNext').onclick=close;
@@ -396,5 +395,6 @@ paintPlay();garland();
 openDB().then(async d=>{db=d;await loadAll();const c=getCode();if(c&&missing().length)unlock(c);else wall();requestAnimationFrame(loop);document.fonts?.ready.then(fit)});
 }
 </script>
+<script src="ekran.js"></script>
 </body>
 </html>

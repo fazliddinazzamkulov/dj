@@ -63,6 +63,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
   <h1>DJ пульт</h1>
   <nav id="nav" aria-label="Разделы"></nav>
   <label class="find"><svg class="i"><use href="#i-find"/></svg><input type="text" id="q" placeholder="Найти" aria-label="Найти трек" autocomplete="off"></label>
+  <button class="sq" id="bFull" aria-label="Во весь экран" title="Во весь экран"><svg class="i"><use href="#i-full"/></svg></button>
   <button class="sq" id="opts" aria-label="Настройки и клавиши" title="Настройки и клавиши"><svg class="i"><use href="#i-gear"/></svg></button>
 </header>
 
@@ -160,7 +161,8 @@ dialog .pill{box-shadow:inset 0 0 0 2px var(--ink)}dialog .pill.pri{background:v
 #wP{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#0a64d8;z-index:1;pointer-events:none}#wL{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;pointer-events:none}
 .st{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:4px}.st button{height:50px;border-radius:10px;background:#fff;font-size:26px;font-weight:600;line-height:1}.st input[type=text]{text-align:center;padding:0;font-variant-numeric:tabular-nums}.f3{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.f3 .pill{padding:0 16px}#dT{width:min(680px,94vw)}
 kbd{font:600 16px Onest,sans-serif;background:var(--ink);color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap}.keys{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;align-items:center;font-size:16px;margin:0}.keys dd{margin:0}
-@media(max-width:1180px){#pjOpen .i{display:none}#app{grid-template-columns:minmax(0,1fr) 250px}.find{width:130px}#bar{gap:14px;padding-inline:16px}#vol{display:none}#bar{grid-template-columns:auto minmax(110px,1fr) minmax(0,1.500fr) auto}.sec header .lv{width:150px}}
+@media(max-width:1500px){.find{width:116px}#head h1{font-size:34px}#nav{gap:6px}#nav button{padding:0 14px}#nav .new{padding:0}}
+@media(max-width:1180px){#pjOpen .i{display:none}#app{grid-template-columns:minmax(0,1fr) 250px}#bar{gap:14px;padding-inline:16px}#vol{display:none}#bar{grid-template-columns:auto minmax(110px,1fr) minmax(0,1.500fr) auto}.sec header .lv{width:150px}}
 @media(max-width:860px){body{overflow:auto}#app{display:block;padding-bottom:190px}#head{flex-wrap:wrap;padding:2px 16px 10px}#head h1{flex:1;font-size:28px}#nav{order:5;flex:1 0 100%}.find{order:6;width:100%}main{padding:0 16px;overflow:visible}.tiles{--s:min(172px,43vw);justify-content:center;margin:0}.sec header>span{display:none}.sec header h3{margin-right:auto}aside{padding:16px}#bar{position:fixed;inset:auto 0 0;grid-template-columns:auto minmax(0,1fr) auto;gap:10px}#tm{grid-column:1/-1;order:9}#duck,#stop,#gb{font-size:0;gap:0;padding:0;width:50px}#toast{bottom:180px;width:92vw}#eC{grid-template-columns:repeat(6,1fr)}}
 </style>
 <footer id="bar">
@@ -552,5 +554,6 @@ if(location.protocol=='https:')navigator.serviceWorker?.register('sw.js').catch(
   await loadImg();setVol(S.vol);setMode(S.mode);pjUi();if(location.hash=='#igra'){const s=S.secs.find(s=>s.after=='game');if(s)view=s.id}const hk=/^#([a-z0-9]{8,30})$/.exec(location.hash)?.[1];if(hk){history.replaceState(null,'',location.pathname);const g=lost1(GS).length?S.secs.find(s=>s.after=='game'):sec('fan');if(g)view=g.id}render();const c=hk||code();if(c&&left().length)getSongs(c)})();
 }
 </script>
+<script src="ekran.js" data-no-saver></script>
 </body>
 </html>
