@@ -55,6 +55,7 @@ svg{display:block}
 header{display:flex;align-items:center;gap:20px;padding:6px 32px 10px;flex:none}
 header h1{font-size:clamp(27px,3.9vw,60px);font-weight:900;flex:1}
 #left{font-size:clamp(15px,1.4vw,21px);font-weight:500;white-space:nowrap}
+.go{height:54px;padding:0 22px;border-radius:14px;background:var(--deep);color:inherit;text-decoration:none;font-weight:600;font-size:18px;display:grid;place-items:center;flex:none}
 .sq{width:54px;height:54px;border-radius:14px;background:var(--deep);display:grid;place-items:center;flex:none}
 #wall{flex:1;min-height:0;padding:4px 32px 20px;display:grid;place-content:center;overflow-y:auto}
 #wall .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:0 var(--g,20px);width:var(--w)}
@@ -83,6 +84,7 @@ header h1{font-size:clamp(27px,3.9vw,60px);font-weight:900;flex:1}
   <header>
     <h1>Қорапты таңда, биле!</h1>
     <span id="left" aria-live="polite"></span>
+    <a class="go" href="words.html">Сөз ойыны</a>
     <button class="sq" id="bFull" aria-label="Толық экран"><svg class="i"><use href="#full"/></svg></button>
     <button class="sq" id="bSet" aria-label="Баптау"><svg class="i"><use href="#gear"/></svg></button>
   </header>

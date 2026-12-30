@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сөзді тап</title>
+<meta name="theme-color" content="#0b4f3c">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light;--wall:#0b4f3c;--deep:#07382b;--red:#e8392e;--lime:#c8f050;--pink:#ffb0ce;--sun:#ffc531;--ink:#07301f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--wall);color:#fff;font:17px/1.5 Onest,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none}
+h1,h2,.num{font-family:Montserrat,Onest,system-ui,sans-serif;line-height:1.08;margin:0}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+svg{display:block}
+.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.i.f{fill:currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="p0" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M22 8v28M10 15l24 14M34 15L10 29" stroke="#ff7d6e" stroke-width="4" stroke-linecap="round"/></pattern>
+<pattern id="p1" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 8l11 20H9z" fill="#0b4f3c"/></pattern>
+<pattern id="p2" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 7h28" stroke="#a4d12a" stroke-width="10"/></pattern>
+<pattern id="p3" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM35 25l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#c9b8ff"/></pattern>
+<pattern id="p4" width="36" height="26" patternUnits="userSpaceOnUse"><path d="M-2 20L9 7l9 13L27 7l11 13" fill="none" stroke="#f08a00" stroke-width="5"/></pattern>
+<pattern id="p5" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 0h20v20H0zM20 20h20v20H20z" fill="#a9dcfa"/></pattern>
+<pattern id="p6" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="10" cy="12" r="4" fill="#fff"/><circle cx="34" cy="8" r="2.5" fill="#fff"/><circle cx="24" cy="28" r="5" fill="#fff"/><circle cx="42" cy="36" r="3.5" fill="#fff"/><circle cx="8" cy="40" r="3" fill="#fff"/></pattern>
+<pattern id="p7" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="6" fill="#fff"/><circle cx="26" cy="26" r="6" fill="#fff"/></pattern>
+<pattern id="p8" width="36" height="48" patternUnits="userSpaceOnUse"><path d="M18 6l12 18-12 18L6 24z" fill="none" stroke="#ffc531" stroke-width="4"/></pattern>
+<pattern id="p9" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 8h32" stroke="#e8392e" stroke-width="13"/></pattern>
+<pattern id="p10" width="44" height="22" patternUnits="userSpaceOnUse"><path d="M0 22a22 22 0 0 1 44 0M10 22a12 12 0 0 1 24 0" fill="none" stroke="#0f8f84" stroke-width="4"/></pattern>
+<pattern id="p11" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 9v22M9 20h22" stroke="#ffd9b8" stroke-width="7"/></pattern>
+<symbol id="back" viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900V15h7v-1.100A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4.5"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></symbol>
+<symbol id="bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+</defs></svg>
+
+<style>
+#home{height:100%;display:flex;flex-direction:column}
+#garland{width:100%;height:58px;flex:none}
+header{display:flex;align-items:center;gap:14px;padding:6px 32px 10px;flex:none}
+header h1{font-size:clamp(25px,3.100vw,52px);font-weight:900;flex:1}
+#left{font-size:clamp(15px,1.400vw,21px);font-weight:500;white-space:nowrap;margin-right:6px}
+.sq{width:54px;height:54px;border-radius:14px;background:var(--deep);display:grid;place-items:center;flex:none;color:inherit}
+.go{height:54px;padding:0 22px;border-radius:14px;background:var(--deep);color:inherit;text-decoration:none;font-weight:600;font-size:18px;display:grid;place-items:center;flex:none}
+#wall{flex:1;min-height:0;padding:4px 32px 20px;display:grid;place-content:center;overflow-y:auto}
+#wall .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:0 var(--g,20px);width:var(--w)}
+.box{width:var(--s);height:calc(var(--s)*1.05);position:relative;transition:transform .15s}
+.box svg{width:100%;height:100%;overflow:visible}.box:active{transform:scale(.94)}.box .lid{transition:transform .2s}
+@media(hover:hover){.box:hover .lid{transform:translateY(-8px) rotate(-3deg);transform-origin:20px 90px}}
+.box.used .shut{opacity:.3}.box.used .n,.box.used .lid{display:none}
+.box b{position:absolute;inset:auto 0 17%;font:800 clamp(12px,var(--f,20px),30px)/1.1 Montserrat,Onest,sans-serif;text-align:center;overflow-wrap:anywhere}.box.ok b{color:var(--lime)}
+#allDone{text-align:center;display:grid;gap:24px;justify-items:center}#allDone h2{font-size:clamp(28px,4vw,60px);font-weight:900}#allDone p{margin:0;font-size:24px}
+.big{background:var(--lime);color:var(--ink);height:76px;padding:0 40px;border-radius:38px;font-size:23px;font-weight:600}
+@media(max-width:800px){header{padding:4px 16px 8px;gap:8px;flex-wrap:wrap}header h1{flex:1 0 100%;order:-1}#left{flex:1}#wall{padding:4px 16px 16px;place-content:start center}.sq,.go{height:46px}.sq{width:46px}}
+</style>
+<main id="home">
+  <svg id="garland" aria-hidden="true"></svg>
+  <header>
+    <a class="sq" href="./" aria-label="Мәзір"><svg class="i"><use href="#back"/></svg></a>
+    <h1>Қорапты таңда, сөзді тап!</h1>
+    <span id="left" aria-live="polite"></span>
+    <a class="go" href="boxes.html">Әндер</a>
+    <button class="sq" id="bFull" aria-label="Толық экран"><svg class="i"><use href="#full"/></svg></button>
+    <button class="sq" id="bSet" aria-label="Баптау"><svg class="i"><use href="#gear"/></svg></button>
+  </header>
+  <div id="wall"></div>
+</main>
+
+<style>
+#stage{position:fixed;inset:0;z-index:5;background:var(--bg);color:var(--fg);clip-path:circle(0 at var(--x) var(--y));transition:clip-path .55s cubic-bezier(.6,0,.2,1);visibility:hidden;overflow:hidden}
+#stage.on{clip-path:circle(150vmax at var(--x) var(--y));visibility:visible}#stage.gone{visibility:visible}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#in{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,25fr) minmax(0,75fr);gap:3vw;padding:3vh 4vw 3vh 3vw}
+#big{height:100%;width:100%;overflow:visible}
+#big .lid,#big .bow{transform-box:view-box}#big .bow{transform-origin:200px 250px}#big .lid{transform-origin:200px 280px}
+#stage.wait #big{animation:shake .3s 3}@keyframes shake{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+#stage.open .bow{transform:scale(1.5,0);transition:transform .22s}
+#stage.open .lid{transform:translate(-194px,66px) rotate(-78deg);transition:transform .6s cubic-bezier(.3,-.5,.5,1) .16s}
+#play{display:flex;flex-direction:column;min-height:0;opacity:0}#stage.open #play{opacity:1;transition:opacity .3s .3s}
+#top{display:flex;align-items:center;gap:26px}#clock{position:relative;width:clamp(96px,19vh,190px);aspect-ratio:1;flex:none}
+#clock svg{width:100%;height:100%;transform:rotate(-90deg)}#clock circle{fill:none;stroke:currentColor;stroke-width:10}#clock circle:first-child{opacity:.2}
+#clock b{position:absolute;inset:0;display:grid;place-items:center;font:900 clamp(40px,9vh,92px)/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+#clock.hot{animation:beat 1s infinite}@keyframes beat{0%{transform:scale(1.12)}40%{transform:none}}
+#note{flex:1;font:900 clamp(24px,3.400vw,58px)/1.08 Montserrat,Onest,sans-serif}
+#board{flex:1;position:relative;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
+#slots,#pool{display:flex;flex-wrap:wrap;gap:var(--tg)}#slots i,#pool i{width:var(--t);height:var(--t);display:block;flex:none}
+#slots i{border-radius:calc(var(--t)*.16);box-shadow:inset 0 0 0 4px var(--fg);opacity:.42}#slots i.sp{width:calc(var(--t)*.35);opacity:0}
+.t{position:absolute;left:0;top:0;width:var(--t);height:var(--t);border-radius:calc(var(--t)*.16);background:var(--fg);color:var(--bg);font:900 calc(var(--t)*.58)/1 Montserrat,Onest,sans-serif;display:grid;place-items:center;transition:transform .28s cubic-bezier(.3,1.300,.5,1),background .2s,color .2s}
+.t.lock{background:#fff;color:#07301f;box-shadow:inset 0 0 0 5px #07301f}.won .t{background:#0b4f3c;color:#fff;box-shadow:none}.over .t{pointer-events:none}.lost .t:not(.lock){opacity:.45}
+#slots.no{animation:no .4s}@keyframes no{20%,60%{transform:translateX(-14px)}40%,80%{transform:translateX(14px)}}
+#ctl{display:flex;flex-wrap:wrap;gap:14px}
+#ctl button,#ask button{height:clamp(60px,10.500vh,84px);border-radius:42px;padding:0 clamp(22px,2.400vw,40px);display:flex;align-items:center;gap:12px;font-size:clamp(18px,1.700vw,27px);font-weight:600;box-shadow:inset 0 0 0 4px var(--fg)}
+#ctl .p{background:var(--fg);color:var(--bg)}#ctl button:disabled{opacity:.35;cursor:default}
+#bBack{position:absolute;right:2vw;top:3vh;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;z-index:3}
+#ask{border:0;border-radius:26px;padding:38px 44px;background:#fff;color:#07301f;text-align:center;max-width:92vw}#ask::backdrop{background:rgb(7 48 31/.75)}
+#ask h2{font-size:clamp(28px,3.400vw,52px);font-weight:900;margin-bottom:28px}#ask div{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}#ask button{--fg:#07301f}#ask .p{background:#c8f050;box-shadow:none}
+@media(max-aspect-ratio:1/1){#in{grid-template-columns:minmax(0,1fr);grid-template-rows:17% 1fr;gap:1vh;padding:3vh 5vw}#top{gap:16px}#clock{width:100px}#clock b{font-size:44px}#ctl{gap:8px}#ctl button{height:56px;font-size:17px;padding:0 18px}}
+</style>
+<section id="stage" aria-label="Ашылған қорап" inert>
+  <div id="in">
+    <svg id="big" viewBox="0 0 400 520" preserveAspectRatio="xMidYMax" aria-hidden="true"></svg>
+    <div id="play">
+      <div id="top"><div id="clock"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle id="ring" cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="100 100"/></svg><b id="sec"></b></div><p id="note" role="status"></p></div>
+      <div id="board"><div id="slots"></div><div id="pool"></div></div>
+      <div id="ctl"><button class="p" id="bHint"></button><button id="bClear">Тазалау</button><button id="bAns">Жауабын көрсету</button><button id="bMore">Тағы 15 секунд</button><button class="p" id="bNext">Келесі қорап</button></div>
+    </div>
+  </div>
+  <button id="bBack" aria-label="Қораптарға оралу"><svg class="i" style="width:36px;height:36px"><use href="#x"/></svg></button>
+  <canvas id="snow" aria-hidden="true"></canvas>
+</section>
+<dialog id="ask"><h2>Жауабын көрсетейін бе?</h2><div><button id="aNo">Жоқ, ойланамыз</button><button class="p" id="aYes">Иә, көрсет</button></div></dialog>
+
+<style>
+#set{border:0;padding:0;width:min(900px,96vw);height:min(860px,94vh);max-width:none;max-height:none;border-radius:20px;background:#fff;color:var(--ink);user-select:text}#set::backdrop{background:rgb(7 48 31/.7)}
+#set .w{height:100%;display:flex;flex-direction:column}#set .top{display:flex;align-items:center;padding:20px 28px 0}#set h2{font-size:28px;font-weight:700;flex:1}
+#set .top button,.row button{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;flex:none}#set p{margin:8px 28px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;padding:0 28px 16px;border-bottom:2px solid var(--ink)}.acts button,.acts label{min-height:50px;padding:0 20px;border-radius:25px;font-weight:600;display:inline-flex;align-items:center;gap:10px;box-shadow:inset 0 0 0 2px var(--ink)}.acts #bAdd{background:var(--lime);box-shadow:none}
+.acts select{border:0;background:none;font:inherit;height:46px}.acts input{width:22px;height:22px;accent-color:var(--ink)}#set :focus-visible{outline-color:var(--red)}
+#list{flex:1;overflow-y:auto;padding:0 28px 20px}.row{display:grid;grid-template-columns:36px 1fr 1fr 48px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #cddbd4}.row.h{font-weight:600;font-size:15px}
+.row input{width:100%;height:46px;border:0;border-radius:8px;background:#eef4f0;padding:0 12px;font-size:18px;text-transform:uppercase}
+#msg{margin:0!important;padding:12px 28px;background:var(--sun);display:flex;gap:16px;align-items:center}#msg button{font-weight:600;text-decoration:underline;min-height:44px}
+@media(max-width:700px){#set .top,.acts,#list{padding-inline:16px}.row{grid-template-columns:24px 1fr 1fr 40px;gap:8px}}
+</style>
+<dialog id="set" aria-labelledby="setH"><div class="w">
+  <div class="top"><h2 id="setH">Баптау</h2><button id="bClose" aria-label="Жабу"><svg class="i"><use href="#x"/></svg></button></div>
+  <p>Мұнда жауаптар көрінеді, экранды оқушыларға көрсетпеңіз.</p>
+  <div class="acts"><button id="bAdd">Сөз қосу</button><label>Уақыт<select id="time"><option value="20">20 секунд</option><option value="30">30 секунд</option><option value="45">45 секунд</option><option value="60">60 секунд</option></select></label><label><input type="checkbox" id="snd">Дыбыс</label><button id="bMix">Араластыру</button><button id="bReset">Қайта бастау</button></div>
+  <p id="msg" role="status" hidden></p><div id="list"></div>
+</div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), icon=n=>`<svg class="i"><use href="#${n}"/></svg>`;
+/* жауабы, экрандағы әріптер */
+const START=[['ГЛАДИАТОР','ТРОДИАГЛА'],['МАНТЫ','ЫАТМН'],['ЗЕЛЕНКА','КАЛЕЗЕН'],['КОМПЬЮТЕР','РТЬЮОМПЕК'],['СОҚОЛ','ЛОҚОС'],['ПАМПЕРС','РЕПМПАС'],['ОЛТИН','НЛОИТ'],['ПЕЧКА','ЧЕПКА'],['ПОЧКА','ЧКАПО'],['КАМЕРА','РЕАКМА'],['КАТАСТРОФА','ФАКАРОСТАТ'],['ТРЯПКА','ПАКРЯТ'],['СЕВАМАН','МАНАВЕС'],['ПРИНТЕР','ТРЕНПРИ'],['КУРТКА','ТАКРУК']];
+/* Wrapping: paper, ribbon, number colour, stage background, stage text */
+const WRAP=[['#e8392e','#ffc531','#ffc531','#07301f'],['#ffffff','#e8392e','#e8392e','#ffffff'],['#c8f050','#e8392e','#ffb0ce','#07301f'],['#6b4bd8','#ffb0ce','#c8f050','#07301f'],['#ffc531','#ffffff','#c8f050','#07301f'],['#5db8f0','#ffc531','#1d2a6b','#ffffff'],['#1d2a6b','#c8f050','#5db8f0','#07301f'],['#ffb0ce','#1d2a6b','#ffffff','#07301f'],['#8f1d3f','#ffb0ce','#ff7a2f','#07301f'],['#ffffff','#2ec4b6','#2ec4b6','#07301f'],['#2ec4b6','#e8392e','#ffc531','#07301f'],['#ff7a2f','#ffffff','#5db8f0','#07301f']];
+const BULB=['#e8392e','#ffc531','#ffb0ce','#c8f050','#ffffff'];
+
+
+const MAX=24,up=s=>String(s).toLocaleUpperCase('kk').replace(/\s+/g,' ').trim(), bare=s=>up(s).replace(/ /g,''), key=s=>[...bare(s)].sort().join('');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const mixed=w=>{const b=bare(w);let m=b;for(let i=0;i<30&&m===b;i++)m=shuffle([...b]).join('');return m};
+let S;try{S=JSON.parse(localStorage.getItem('wordbox'))}catch{}
+const reorder=()=>{S.order=shuffle(S.words.map(w=>w.id));S.used=[];S.ok=[]};
+if(S?.v!==1||!S.words){S={v:1,time:30,snd:true,words:START.map((w,i)=>({id:'w'+i,w:w[0],m:w[1]}))};reorder()}
+const save=()=>{try{localStorage.setItem('wordbox',JSON.stringify(S))}catch{}};
+
+/* ---------- дыбыс ---------- */
+let ctx=null;const audio=()=>{if(!S.snd)return;try{ctx=ctx||new(window.AudioContext||webkitAudioContext)();ctx.resume()}catch{}};
+function tone(f,at,len,type='triangle',v=.22){if(!S.snd||!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+len+.05)}
+const sfx={tap:()=>tone(520,0,.09),back:()=>tone(330,0,.09),tick:()=>tone(880,0,.12,'square',.07),no:()=>{tone(200,0,.18,'square',.1);tone(150,.16,.25,'square',.1)},win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.1,.5)),end:()=>[392,330,262].forEach((f,i)=>tone(f,i*.2,.4,'sawtooth',.12)),hint:()=>{tone(784,0,.15);tone(988,.1,.25)}};
+
+/* ---------- drawing ---------- */
+const bow=(c,x,y,k,i)=>{const X=n=>x+n*k,Y=n=>y+n*k,side=m=>i%3===1?`M${x} ${y}L${X(-62*m)} ${Y(-56)}Q${X(-82*m)} ${Y(-26)} ${X(-70*m)} ${y}Z`:`M${x} ${y}C${X(-26*m)} ${Y(-62)} ${X(-78*m)} ${Y(-54)} ${X(-66*m)} ${Y(-18)}C${X(-60*m)} ${y} ${X(-24*m)} ${y} ${x} ${y}Z`;
+  const loops=i%3===2?[-68,-24,24,68].map(a=>`<ellipse cx="${x}" cy="${Y(-36)}" rx="${14*k}" ry="${34*k}" transform="rotate(${a} ${x} ${Y(-6)})"/>`).join(''):`<path d="${side(1)}${side(-1)}"/>`;
+  return `<g class="bow" fill="${c}">${loops}<rect x="${X(-13)}" y="${Y(-22)}" width="${26*k}" height="${24*k}" rx="${7*k}"/></g>`};
+const small=(w,i,n)=>`<svg viewBox="0 0 200 210" aria-hidden="true"><g class="shut"><path d="M22 92h156v104H22z" fill="${w[0]}"/><path d="M22 92h156v104H22z" fill="url(#p${i})"/><path d="M87 92h26v104H87z" fill="${w[1]}"/><g class="lid"><rect x="12" y="62" width="176" height="36" fill="${w[0]}"/><path d="M12 92h176v6H12z" fill="#07301f" opacity=".18"/><path d="M87 62h26v36H87z" fill="${w[1]}"/>${bow(w[1],100,63,.9,i)}</g></g><g class="n"><circle cx="100" cy="146" r="37" fill="#07301f"/><text x="100" y="147" fill="#fff" text-anchor="middle" dominant-baseline="central" class="num" font-size="${n>99?30:42}" font-weight="900">${n}</text></g></svg>`;
+const large=(w,i,n)=>`<path d="M62 300h276v204H62z" fill="${w[0]}"/><path d="M62 300h276v204H62z" fill="url(#p${i})"/><path d="M178 300h44v204h-44z" fill="${w[1]}"/><path d="M62 300h276v10H62z" fill="#07301f" opacity=".25"/><circle cx="200" cy="404" r="58" fill="#07301f"/><text x="200" y="406" fill="#fff" text-anchor="middle" dominant-baseline="central" class="num" font-size="66" font-weight="900">${n}</text><g class="lid"><rect x="46" y="250" width="308" height="60" fill="${w[0]}"/><path d="M46 300h308v10H46z" fill="#07301f" opacity=".18"/><path d="M178 250h44v60h-44z" fill="${w[1]}"/>${bow(w[1],200,252,1.6,i)}</g>`;
+
+
+
+/* ---------- қораптар ---------- */
+function wall(){
+  const ids=S.words.map(w=>w.id);S.order=S.order.filter(i=>ids.includes(i));S.order.push(...ids.filter(i=>!S.order.includes(i)));S.used=S.used.filter(i=>ids.includes(i));S.ok=S.ok.filter(i=>ids.includes(i));save();
+  const n=S.order.length,left=n-S.used.length;$('left').textContent=n?left+' қорап қалды':'';
+  if(!left){$('wall').innerHTML=`<div id="allDone"><h2>${n?'Барлық қорап ашылды!':'Баптаудан сөз қосыңыз'}</h2>${n?`<p>Табылған сөз: ${S.ok.length} / ${n}</p><button class="big" id="bAll">Қайта бастау</button>`:''}</div>`;if(n)$('bAll').onclick=()=>{reorder();wall()};garland();return}
+  $('wall').innerHTML='<div class="grid">'+S.order.map((id,k)=>{const w=S.words.find(w=>w.id===id),u=S.used.includes(id),i=k%12;return `<button class="box ${u?'used':''} ${S.ok.includes(id)?'ok':''}" data-k="${k}" style="--f:calc(var(--s)*${Math.min(.14,1/Math.max(...w.w.split(' ').map(x=>x.length))).toFixed(3)})" aria-label="${k+1}-қорап${u?', ашылған':''}">${small(WRAP[i],i,k+1)}${u?`<b>${esc(w.w)}</b>`:''}</button>`}).join('')+'</div>';fit()}
+function fit(){
+  const w=$('wall'),n=w.querySelectorAll('.box').length;garland();if(!n)return;
+  const c=getComputedStyle(w),W=w.clientWidth-parseFloat(c.paddingLeft)*2,H=w.clientHeight-24;
+  let best=[0,1];for(let k=1;k<=n;k++){const r=Math.ceil(n/k),s=Math.min((W-(k-1)*20)/k,H/r/1.05);if(s>best[0])best=[s,k]}
+  if(best[0]<96){const k=Math.max(3,Math.floor((W+12)/130));best=[(W-(k-1)*12)/k,k]}
+  const s=Math.floor(Math.min(best[0],380)),g=best[0]<130?12:20;
+  w.style.setProperty('--s',s+'px');w.style.setProperty('--g',g+'px');w.style.setProperty('--w',best[1]*s+(best[1]-1)*g+1+'px');
+}
+const DARK={'#e8392e':'#7d2a20','#ffc531':'#80701f','#ffb0ce':'#7d7468','#c8f050':'#5f8a3a','#ffffff':'#7a9a8f'};
+let bulbs=[];
+function garland(){
+  const W=innerWidth,n=Math.max(3,Math.round(W/230)),d=W/n;let p='M0 6',b='';
+  for(let i=0;i<n;i++){p+=`Q${(i+.5)*d} 58 ${(i+1)*d} 6`;for(let j=0;j<4;j++){const t=(j+.5)/4,x=(i+t)*d,y=6+104*t*(1-t),c=(i*4+j)%5;b+=`<path d="M${x-5} ${y-2}h10v9h-10z" fill="#07301f"/><circle cx="${x}" cy="${y+15}" r="9.5" data-c="${BULB[c]}" fill="${BULB[c]}"/>`}}
+  $('garland').innerHTML=`<path d="${p}" fill="none" stroke="#07301f" stroke-width="4"/>`+b;bulbs=[...$('garland').querySelectorAll('circle')];
+}
+
+let phase=0;setInterval(()=>{if(calm||R)return;phase++;bulbs.forEach((b,i)=>b.setAttribute('fill',(i+phase)%2?b.dataset.c:DARK[b.dataset.c]))},1100);
+
+/* ---------- ойын ---------- */
+/* st: go ойын жүріп жатыр, off уақыт бітті, won табылды, shown жауабы көрсетілді */
+let R=null,T=[];
+const say=t=>{if($('note').textContent!==t)$('note').textContent=t};
+function openBox(k,el){if(R)return;audio();const id=S.order[k],w=S.words.find(w=>w.id===id),i=k%12,p=WRAP[i],g=$('stage'),r=el.getBoundingClientRect(),c=[...up(w.w)];
+  R={id,k,w,chars:c,need:[...bare(w.w)],hints:Math.ceil(bare(w.w).length/3),left:S.time,full:S.time,st:'wait',last:0,tiles:[]};
+  g.style.setProperty('--bg',p[2]);g.style.setProperty('--fg',p[3]);g.style.setProperty('--x',r.left+r.width/2+'px');g.style.setProperty('--y',r.top+r.height/2+'px');$('big').innerHTML=large(p,i,k+1);confetti=[];
+  $('slots').innerHTML=c.map(x=>x===' '?'<i class="sp"></i>':'<i class="c"></i>').join('');$('pool').innerHTML=[...bare(w.m)].map(()=>'<i></i>').join('');document.querySelectorAll('.t').forEach(t=>t.remove());
+  R.tiles=[...bare(w.m)].map((ch,n)=>{const b=document.createElement('button');b.className='t';b.textContent=ch;b.style.opacity=0;b.onclick=()=>tap(n);$('board').append(b);return{ch,el:b,slot:null,lock:false}});
+  g.className='';g.offsetWidth;g.className='on wait';g.inert=false;$('home').inert=true;say('');clock();ctl();size();
+  T=[setTimeout(()=>{g.className='on open';say('Әріптерді ретімен бас');burst(40);fly()},calm?50:1250),setTimeout(()=>{if(R){R.st='go';R.last=performance.now();ctl();requestAnimationFrame(run)}},calm?100:2100+R.tiles.length*45)]}
+function size(){if(!R)return;const b=$('board'),W=b.clientWidth,H=b.clientHeight,n=R.need.length,sp=R.chars.length-n;let best=0;for(let rows=1;rows<=3;rows++){const k=Math.ceil(n/rows),g=12,t=Math.min((W-1-(k+Math.ceil(sp/rows)-1)*g)/(k+Math.ceil(sp/rows)*.35),(H-20-(rows-1)*2*g)/(rows*2+.45));if(t>best)best=t;if(t>=58)break}
+  $('stage').style.setProperty('--t',Math.floor(Math.min(best,innerHeight*.2,170))+'px');$('stage').style.setProperty('--tg','12px');place()}
+const cell=t=>t.slot==null?$('pool').children[R.tiles.indexOf(t)]:$('slots').querySelectorAll('.c')[t.slot];
+const at=t=>{const c=cell(t);return`translate(${c.offsetLeft}px,${c.offsetTop}px)`};
+const place=()=>R&&R.tiles.forEach(t=>t.el.style.transform=at(t));
+function fly(){const b=$('big').getBoundingClientRect(),o=$('board').getBoundingClientRect(),x=b.left+b.width/2-o.left,y=b.top+b.height*.6-o.top;
+  R.tiles.forEach((t,i)=>{t.el.style.opacity=1;if(!calm)t.el.animate([{transform:`translate(${x}px,${y}px) scale(.2) rotate(-90deg)`,opacity:0},{opacity:1,offset:.2},{transform:at(t)}],{duration:620,delay:250+i*45,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'})})}
+const inSlot=s=>R.tiles.find(t=>t.slot===s);
+const drop=(t,s)=>{t.slot=s;t.el.style.transform=at(t)};
+function tap(n){if(R?.st!=='go')return;const t=R.tiles[n];if(t.lock)return;if(t.slot!=null){sfx.back();drop(t,null)}else{const s=R.need.findIndex((_,i)=>!inSlot(i));if(s<0)return;sfx.tap();drop(t,s)}say('Әріптерді ретімен бас');check();ctl()}
+function check(){if(R.need.some((_,i)=>!inSlot(i)))return;if(R.need.every((c,i)=>inSlot(i).ch===c))return finish('won');sfx.no();say('Дұрыс емес, қайта көр');const s=$('slots');s.className='';s.offsetWidth;s.className='no'}
+/* s орнына дұрыс әріпті қояды */
+function fix(s){const c=R.need[s],now=inSlot(s);if(now?.ch===c){now.lock=true;now.el.classList.add('lock');return}const t=R.tiles.find(t=>!t.lock&&t.ch===c&&t.slot==null)||R.tiles.find(t=>!t.lock&&t.ch===c&&R.need[t.slot]!==c);if(now)drop(now,null);if(t){drop(t,s);t.lock=true;t.el.classList.add('lock')}}
+function hint(){if(R?.st!=='go'||!R.hints)return;const s=R.need.findIndex((c,i)=>!inSlot(i)?.lock);if(s<0)return;R.hints--;sfx.hint();fix(s);say(`${s+1}-әріп: ${R.need[s]}`);check();ctl()}
+function clear(){if(R?.st!=='go')return;sfx.back();R.tiles.forEach(t=>{if(!t.lock&&t.slot!=null)drop(t,null)});say('Әріптерді ретімен бас');ctl()}
+function finish(st){R.st=st;if(!S.used.includes(R.id))S.used.push(R.id);if(st==='won'){S.ok.push(R.id);say(`Дұрыс! ${Math.max(1,Math.round(R.full-R.left))} секунд`);sfx.win();burst(110)}else if(st==='shown'){R.need.forEach((_,i)=>fix(i));say('Жауабы осы')}save();clock();ctl()}
+function run(n){if(R?.st!=='go')return;const d=(n-R.last)/1000;R.last=n;if(!$('ask').open){const a=Math.ceil(R.left);R.left-=Math.max(0,d);if(R.left<=0){R.left=0;R.st='off';say('Уақыт бітті!');sfx.end();clock();ctl();return}if(Math.ceil(R.left)<a&&R.left<=5)sfx.tick();clock()}requestAnimationFrame(run)}
+function clock(){const s=Math.ceil(R.left);$('sec').textContent=s;$('ring').style.strokeDasharray=`${Math.max(0,R.left/R.full*100)} 100`;$('clock').className=R.st==='go'&&R.left<=5?'hot':''}
+function ctl(){const go=R.st==='go'||R.st==='wait',off=R.st==='off',end=!go&&!off;$('board').className=(end||off?'over ':'')+(R.st==='won'?'won':off?'lost':'');
+  $('bHint').innerHTML=icon('bulb')+`Көмек: ${R.hints}`;$('bHint').hidden=$('bClear').hidden=!go;$('bHint').disabled=R.st!=='go'||!R.hints;$('bClear').disabled=R.st!=='go'||!R.tiles.some(t=>t.slot!=null&&!t.lock);$('bAns').hidden=end;$('bAns').disabled=R.st==='wait';$('bMore').hidden=!off;$('bNext').hidden=!end;if(end)$('bNext').focus({preventScroll:true})}
+function close(){if(!R)return;T.forEach(clearTimeout);R=null;const g=$('stage');g.classList.remove('on');g.classList.add('gone');setTimeout(()=>{if(!R)g.className=''},560);g.inert=true;$('home').inert=false;wall()}
+$('bHint').onclick=hint;$('bClear').onclick=clear;$('bAns').onclick=()=>$('ask').showModal();$('aNo').onclick=()=>$('ask').close();$('aYes').onclick=()=>{$('ask').close();if(R&&(R.st==='go'||R.st==='off'))finish('shown')};
+$('bMore').onclick=()=>{R.left=15;R.full=15;R.st='go';R.last=performance.now();say('Әріптерді ретімен бас');clock();ctl();requestAnimationFrame(run)};$('bNext').onclick=$('bBack').onclick=close;
+$('wall').addEventListener('click',e=>{const b=e.target.closest('.box');if(!b)return;const id=S.order[+b.dataset.k];if(S.used.includes(id)){S.used=S.used.filter(x=>x!==id);S.ok=S.ok.filter(x=>x!==id);save()}openBox(+b.dataset.k,b)});
+addEventListener('keydown',e=>{if(!R||$('ask').open||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape')return close();if(R.st!=='go')return;if(e.key==='Backspace'){const l=R.tiles.filter(t=>t.slot!=null&&!t.lock).sort((a,b)=>b.slot-a.slot)[0];if(l)tap(R.tiles.indexOf(l));return}if(e.key.length!==1)return;const c=up(e.key),n=R.tiles.findIndex(t=>t.slot==null&&t.ch===c);if(c&&n>=0)tap(n)});
+
+/* ---------- баптау ---------- */
+let undo=null,mT;function tell(t,u){undo=u;$('msg').innerHTML=esc(t)+(u?'<button id="bUndo">Қайтару</button>':'');$('msg').hidden=false;clearTimeout(mT);mT=setTimeout(()=>$('msg').hidden=true,8000);if(u)$('bUndo').onclick=()=>{undo();$('msg').hidden=true}}
+function list(){$('list').innerHTML='<div class="row h"><span></span><span>Жауабы</span><span>Экрандағы әріптер</span><span></span></div>'+S.words.map((w,i)=>`<div class="row" data-id="${w.id}"><span>${i+1}</span><input id="a-${w.id}" data-f="w" value="${esc(w.w)}" maxlength="30" aria-label="Жауабы" autocomplete="off"><input id="b-${w.id}" data-f="m" value="${esc(w.m)}" maxlength="30" aria-label="Экрандағы әріптер" autocomplete="off"><button aria-label="Жою">${icon('bin')}</button></div>`).join('')}
+$('list').addEventListener('change',e=>{const w=S.words.find(w=>w.id===e.target.closest('.row')?.dataset.id);if(!w)return;const v=up(e.target.value);
+  if(e.target.dataset.f==='w'){if(bare(v).length<2){e.target.value=w.w;return tell('Сөзде кемінде 2 әріп болсын.')}w.w=v;if(key(w.m)!==key(v))w.m=mixed(v)}else if(key(v)!==key(w.w)){w.m=mixed(w.w);tell('Әріптер жауапқа сәйкес келмеді, қайта араластырдым.')}else w.m=bare(v);list();wall()});
+$('list').addEventListener('click',e=>{if(!e.target.closest('button'))return;const id=e.target.closest('.row').dataset.id,i=S.words.findIndex(w=>w.id===id),w=S.words[i];S.words.splice(i,1);list();wall();tell(`«${w.w}» жойылды.`,()=>{S.words.splice(i,0,w);list();wall()})});
+$('bAdd').onclick=()=>{if(S.words.length>=MAX)return tell(`Ең көбі ${MAX} сөз.`);const id='u'+Date.now().toString(36);S.words.push({id,w:'ЖАҢА СӨЗ',m:mixed('ЖАҢА СӨЗ')});list();wall();const x=$('a-'+id);x.scrollIntoView();x.focus();x.select()};
+$('time').onchange=e=>{S.time=+e.target.value;save()};$('snd').onchange=e=>{S.snd=e.target.checked;save()};
+$('bMix').onclick=()=>{shuffle(S.order);wall();tell('Қораптар араласты.')};$('bReset').onclick=()=>{const o=[S.order,S.used,S.ok];reorder();wall();tell('Барлық қорап қайта жабылды.',()=>{[S.order,S.used,S.ok]=o;wall()})};
+$('bSet').onclick=()=>{$('time').value=S.time;$('snd').checked=S.snd;list();$('set').showModal()};$('bClose').onclick=()=>$('set').close();$('set').addEventListener('close',()=>{$('msg').hidden=true;fit()});
+$('bFull').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch?.(()=>{})}catch{}};if(!document.fullscreenEnabled)$('bFull').hidden=true;
+addEventListener('resize',()=>{if(R)size();else fit()});
+try{new ResizeObserver(()=>{if(R)size()}).observe($('board'))}catch{}
+if(location.protocol==='https:')navigator.serviceWorker?.register('sw.js').catch(()=>{});
+
+/* ---------- geometric confetti ---------- */
+let confetti=[];
+const cv=$('snow'),cx=cv.getContext('2d');
+function burst(n){if(calm)return;if(!pv)requestAnimationFrame(snowing);const b=$('big').getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height*.55,k=innerHeight/900,bg=$('stage').style.getPropertyValue('--bg').trim(),c=['#e8392e','#ffffff','#0b4f3c','#ffb0ce','#ffc531','#c8f050'].filter(c=>c!==bg);
+  for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*1.7,v=(9+Math.random()*17)*k;confetti.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6,w:(Math.random()-.5)*.2,s:(9+Math.random()*13)*k,c:c[i%c.length],t:i%3,g:.3*k})}}
+function drawConfetti(dt){
+  const d=Math.min(devicePixelRatio,1.5),W=innerWidth,H=innerHeight;if(cv.width!==(W*d|0)||cv.height!==(H*d|0)){cv.width=W*d;cv.height=H*d}
+  cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,W,H);
+  confetti=confetti.filter(p=>p.y<H+40);
+  for(const p of confetti){p.vy=Math.min(p.vy+p.g*dt,3.2*p.g/.3);p.vx*=1-.02*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.w*dt;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=cx.strokeStyle=p.c;cx.beginPath();
+    if(p.t===0){cx.arc(0,0,p.s*.5,0,7);cx.fill()}else if(p.t===1){cx.moveTo(0,-p.s*.7);cx.lineTo(p.s*.6,p.s*.5);cx.lineTo(-p.s*.6,p.s*.5);cx.fill()}else{cx.lineWidth=p.s*.22;cx.lineCap='round';for(let i=0;i<3;i++){const a=i*Math.PI/3;cx.moveTo(Math.cos(a)*p.s*.8,Math.sin(a)*p.s*.8);cx.lineTo(-Math.cos(a)*p.s*.8,-Math.sin(a)*p.s*.8)}cx.stroke()}
+    cx.restore()}
+}
+
+let pv=0;function snowing(t){const dt=Math.min((t-pv)/16.7,3)||1;pv=t;drawConfetti(dt);if(confetti.length)requestAnimationFrame(snowing);else pv=0}
+
+wall();document.fonts?.ready.then(()=>{if(R)size();else fit()});
+}
+</script>
+</body>
+</html>
