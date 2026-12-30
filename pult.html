@@ -20,10 +20,11 @@ svg{display:block}.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke
 .sq{width:50px;height:50px;border-radius:14px;background:var(--deep);display:grid;place-items:center;flex:none;color:inherit}.sq:hover{background:var(--ink)}.sq[aria-pressed=true]{background:#fff;color:var(--ink)}
 .pill{min-height:50px;padding:0 22px;border-radius:25px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
 input[type=range]{appearance:none;background:none;width:100%;height:28px;margin:0;cursor:pointer;border-radius:8px;--v:0%}
-input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,currentColor var(--v),#8b9e95 var(--v));background:linear-gradient(to right,currentColor var(--v),color-mix(in srgb,currentColor 28%,transparent) var(--v))}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,currentColor var(--v),#8b9e95 var(--v))}
 input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;margin-top:-6px;border-radius:50%;background:currentColor}
-input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(to right,currentColor var(--v),#8b9e95 var(--v));background:linear-gradient(to right,currentColor var(--v),color-mix(in srgb,currentColor 28%,transparent) var(--v))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(to right,currentColor var(--v),#8b9e95 var(--v))}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:currentColor}
+@supports(color:color-mix(in srgb,red,blue)){input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,currentColor var(--v),color-mix(in srgb,currentColor 28%,transparent) var(--v))}input[type=range]::-moz-range-track{background:linear-gradient(to right,currentColor var(--v),color-mix(in srgb,currentColor 28%,transparent) var(--v))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -157,7 +158,7 @@ dialog .pill{box-shadow:inset 0 0 0 2px var(--ink)}dialog .pill.pri{background:v
 #wP{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#0a64d8;z-index:1;pointer-events:none}#wL{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;pointer-events:none}
 .st{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:4px}.st button{height:50px;border-radius:10px;background:#fff;font-size:26px;font-weight:600;line-height:1}.st input[type=text]{text-align:center;padding:0;font-variant-numeric:tabular-nums}.f3{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.f3 .pill{padding:0 16px}#dT{width:min(680px,94vw)}
 kbd{font:600 16px Onest,sans-serif;background:var(--ink);color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap}.keys{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;align-items:center;font-size:16px;margin:0}.keys dd{margin:0}
-@media(max-width:1180px){#app{grid-template-columns:minmax(0,1fr) 250px}.find{width:130px}#bar{gap:14px;padding-inline:16px}#vol{display:none}#bar{grid-template-columns:auto minmax(110px,1fr) minmax(0,1.500fr) auto}.sec header .lv{width:150px}}
+@media(max-width:1180px){#pjOpen .i{display:none}#app{grid-template-columns:minmax(0,1fr) 250px}.find{width:130px}#bar{gap:14px;padding-inline:16px}#vol{display:none}#bar{grid-template-columns:auto minmax(110px,1fr) minmax(0,1.500fr) auto}.sec header .lv{width:150px}}
 @media(max-width:860px){body{overflow:auto}#app{display:block;padding-bottom:190px}#head{flex-wrap:wrap;padding:2px 16px 10px}#head h1{flex:1;font-size:28px}#nav{order:5;flex:1 0 100%}.find{order:6;width:100%}main{padding:0 16px;overflow:visible}.tiles{--s:min(172px,43vw);justify-content:center;margin:0}.sec header>span{display:none}.sec header h3{margin-right:auto}aside{padding:16px}#bar{position:fixed;inset:auto 0 0;grid-template-columns:auto minmax(0,1fr) auto;gap:10px}#tm{grid-column:1/-1;order:9}#duck,#stop,#gb{font-size:0;gap:0;padding:0;width:50px}#toast{bottom:180px;width:92vw}#eC{grid-template-columns:repeat(6,1fr)}}
 </style>
 <footer id="bar">
